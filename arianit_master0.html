@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arianit Hajrizi — Master Content Bible 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--black:#0f0f0f;--charcoal:#1a1a1a;--navy:#20375c;--deep-red:#8b1e1e;--bright-red:#d84c3d;--gold:#dcc66f;--gold-dark:#c2a84a;--forest:#1e4d2e;--sand:#e8dcc6;--stone:#d4d4d4;--white:#fafafa}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:"Barlow",sans-serif;font-weight:300;overflow-x:hidden}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:5rem 6rem;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 80% 50%,rgba(32,55,92,.35) 0%,transparent 70%),radial-gradient(ellipse 40% 50% at 10% 80%,rgba(139,30,30,.2) 0%,transparent 60%);pointer-events:none}
+.hero-tag{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s ease forwards .2s}
+.hero-title{font-family:"Bebas Neue",sans-serif;font-size:clamp(4rem,12vw,11rem);line-height:.88;color:var(--white);opacity:0;animation:fadeUp .9s ease forwards .4s}
+.hero-title span{color:var(--gold)}
+.hero-sub{font-family:"DM Serif Display",serif;font-style:italic;font-size:clamp(.95rem,2vw,1.3rem);color:var(--stone);margin-top:1.8rem;max-width:560px;line-height:1.7;opacity:0;animation:fadeUp .9s ease forwards .6s}
+.hero-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:2rem;opacity:0;animation:fadeUp .8s ease forwards .8s}
+.hero-pill{font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:7px 16px;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.4)}
+.hero-bg-num{position:absolute;right:4rem;bottom:2rem;font-family:"Bebas Neue",sans-serif;font-size:16rem;color:rgba(220,198,111,.04);line-height:1;user-select:none}
+/* HUMANIZED BAR */
+.hz-bar{background:linear-gradient(135deg,rgba(30,77,46,.4) 0%,rgba(194,168,74,.15) 100%);border-bottom:1px solid rgba(30,77,46,.4);padding:1rem 6rem;display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.hz-badge{font-size:9px;letter-spacing:.15em;text-transform:uppercase;padding:3px 10px;background:rgba(30,77,46,.4);color:#6dbe8b;border:1px solid rgba(30,77,46,.5)}
+.hz-toggle{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.hz-switch{width:44px;height:24px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);position:relative;transition:background .3s;flex-shrink:0}
+.hz-switch.on{background:var(--forest);border-color:var(--forest)}
+.hz-switch::after{content:"";position:absolute;width:18px;height:18px;background:rgba(255,255,255,.4);top:2px;left:2px;transition:all .2s}
+.hz-switch.on::after{left:22px;background:#fff}
+.hz-main-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.hz-sub-label{font-size:12px;color:rgba(255,255,255,.5);line-height:1.4}
+.hz-desc{font-size:11px;color:rgba(255,255,255,.3);font-family:"DM Serif Display",serif;font-style:italic;margin-left:auto}
+/* CONTROLS */
+.controls{padding:1.2rem 6rem;background:#111;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(220,198,111,.1);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search-input{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--white);font-family:"Barlow",sans-serif;font-size:13px;padding:9px 16px;outline:none;min-width:200px;transition:border-color .2s}
+.search-input:focus{border-color:var(--gold)}
+.search-input::placeholder{color:rgba(255,255,255,.25)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.fb{font-family:"Barlow",sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;padding:7px 14px;border:1px solid rgba(255,255,255,.12);background:transparent;color:rgba(255,255,255,.4);cursor:pointer;transition:all .2s;white-space:nowrap}
+.fb:hover{border-color:var(--gold);color:var(--gold)}
+.fb.active{background:var(--gold);color:var(--black);border-color:var(--gold);font-weight:600}
+.fb.active[data-p="Discipline"]{background:#fff;color:#111;border-color:#fff}
+.fb.active[data-p="Strength"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.fb.active[data-p="Truth"]{background:var(--deep-red);color:#fff;border-color:var(--deep-red)}
+.fb.active[data-p="God & Faith"]{background:var(--gold);color:#111;border-color:var(--gold)}
+.fb.active[data-p="Personal Story"]{background:var(--forest);color:#fff;border-color:var(--forest)}
+.rcount{margin-left:auto;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.25);white-space:nowrap}
+/* GRID */
+.main{padding:3rem 6rem 6rem}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:1px;background:rgba(255,255,255,.05)}
+/* CARD */
+.card{background:var(--black);position:relative;overflow:hidden;transition:background .2s}
+.card:hover{background:#141414}
+.card-accent{position:absolute;left:0;top:0;bottom:0;width:3px}
+.acc-Discipline{background:rgba(255,255,255,.25)}
+.acc-Strength{background:var(--navy)}
+.acc-Truth{background:var(--deep-red)}
+.acc-GodFaith{background:var(--gold)}
+.acc-PersonalStory{background:var(--forest)}
+.card-head{padding:1.6rem 1.8rem 1rem;cursor:pointer}
+.card-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.card-id{font-family:"Bebas Neue",sans-serif;font-size:.95rem;color:rgba(255,255,255,.15);letter-spacing:.1em}
+.ptag{font-size:9px;letter-spacing:.18em;text-transform:uppercase;padding:3px 9px;font-weight:500}
+.ptag-Discipline{background:rgba(255,255,255,.07);color:rgba(255,255,255,.5)}
+.ptag-Strength{background:rgba(32,55,92,.6);color:#7da8e0}
+.ptag-Truth{background:rgba(139,30,30,.5);color:#e08080}
+.ptag-GodFaith{background:rgba(194,168,74,.2);color:var(--gold)}
+.ptag-PersonalStory{background:rgba(30,77,46,.5);color:#6dbe8b}
+.hz-on-badge{display:none;font-size:8px;letter-spacing:.12em;padding:2px 7px;background:rgba(30,77,46,.4);color:#6dbe8b;border:1px solid rgba(30,77,46,.4);margin-left:6px;vertical-align:middle}
+body.hz-active .hz-on-badge{display:inline-block}
+.card-title{font-family:"Bebas Neue",sans-serif;font-size:1.55rem;letter-spacing:.03em;line-height:1;color:var(--white);margin-bottom:8px}
+.card-hook{font-family:"DM Serif Display",serif;font-style:italic;font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.5;border-left:2px solid rgba(220,198,111,.4);padding-left:10px}
+.toggle-btn{display:flex;align-items:center;gap:8px;padding:.9rem 1.8rem;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);background:none;border:none;border-top:1px solid rgba(255,255,255,.05);cursor:pointer;font-family:"Barlow",sans-serif;font-weight:500;width:100%;transition:background .15s}
+.toggle-btn:hover{background:rgba(220,198,111,.05)}
+.tarr{transition:transform .3s;display:inline-block}
+.card.open .tarr{transform:rotate(90deg)}
+.card-body{display:none;border-top:1px solid rgba(255,255,255,.04)}
+.card.open .card-body{display:block}
+/* TABS */
+.tabs{display:flex;border-bottom:1px solid rgba(255,255,255,.06)}
+.tab{flex:1;padding:11px 6px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-family:"Barlow",sans-serif;font-weight:500;border-bottom:2px solid transparent;transition:all .2s}
+.tab:hover{color:rgba(255,255,255,.6)}
+.tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.tab-pane{display:none;padding:1.4rem 1.8rem 1.8rem}
+.tab-pane.active{display:block}
+/* SCRIPT TAB */
+.s-label{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:6px;font-weight:500;margin-top:1rem}
+.s-label:first-child{margin-top:0}
+.s-hook{font-family:"DM Serif Display",serif;font-style:italic;font-size:.95rem;color:rgba(255,255,255,.6);line-height:1.6;border-left:2px solid var(--gold-dark);padding-left:12px;margin-bottom:1rem}
+.s-script{font-size:13.5px;line-height:1.95;color:rgba(255,255,255,.8);white-space:pre-wrap}
+.raw-note{margin-top:.8rem;background:rgba(30,77,46,.1);border-left:2px solid var(--forest);padding:8px 12px;font-size:12px;color:rgba(255,255,255,.55);line-height:1.7}
+.raw-note-label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#6dbe8b;margin-bottom:4px;display:block}
+/* TONE TAB */
+.waveform-wrap{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:14px;margin-bottom:10px}
+.waveform-canvas{width:100%;height:80px;display:block}
+.tone-labels{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.25);margin-top:4px}
+.tone-markers{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tone-marker{font-size:10px;padding:4px 10px}
+.tm-high{background:rgba(216,76,61,.2);color:#e08080;border:1px solid rgba(216,76,61,.3)}
+.tm-mid{background:rgba(220,198,111,.15);color:var(--gold);border:1px solid rgba(220,198,111,.25)}
+.tm-low{background:rgba(32,55,92,.4);color:#7da8e0;border:1px solid rgba(32,55,92,.5)}
+.tm-pause{background:rgba(255,255,255,.05);color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.1)}
+.tm-whisper{background:rgba(30,77,46,.3);color:#6dbe8b;border:1px solid rgba(30,77,46,.4)}
+.tone-rules{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.tone-rule{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:8px 10px}
+.tr-key{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:3px}
+.tr-val{font-size:12px;color:rgba(255,255,255,.65);line-height:1.5}
+.script-lines{margin-top:1rem;display:flex;flex-direction:column;gap:3px}
+.line-item{display:flex;gap:10px;align-items:flex-start;padding:6px 8px}
+.line-item:nth-child(odd){background:rgba(255,255,255,.02)}
+.line-text{font-size:13px;line-height:1.6;flex:1;color:rgba(255,255,255,.75)}
+.line-badge{font-size:9px;padding:3px 8px;white-space:nowrap;flex-shrink:0;margin-top:2px;letter-spacing:.08em;text-transform:uppercase}
+.badge-high{background:rgba(216,76,61,.2);color:#e08080}
+.badge-mid{background:rgba(220,198,111,.15);color:var(--gold)}
+.badge-low{background:rgba(32,55,92,.4);color:#7da8e0}
+.badge-pause{background:rgba(255,255,255,.06);color:rgba(255,255,255,.4)}
+.badge-whisper{background:rgba(30,77,46,.3);color:#6dbe8b}
+/* EDIT TAB */
+.e-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;margin-top:1.2rem}
+.e-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.e-label{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.35);font-weight:600}
+.broll-list{display:flex;flex-direction:column;gap:7px}
+.broll-item{display:flex;flex-direction:column;gap:3px}
+.broll-desc{font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.5}
+.broll-link{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--gold-dark);text-decoration:none;transition:color .15s}
+.broll-link:hover{color:var(--gold)}
+.broll-link::before{content:"\2197  "}
+.music-box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:10px 13px}
+.music-name{font-size:13px;font-weight:500;color:var(--white);margin-bottom:3px}
+.music-why{font-size:12px;color:rgba(255,255,255,.45);margin-bottom:8px;line-height:1.5}
+.music-links{display:flex;gap:8px;flex-wrap:wrap}
+.mlink{font-size:10px;padding:5px 11px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;transition:all .15s}
+.mlink:hover{border-color:var(--gold);color:var(--gold)}
+.mlink.yt{border-color:rgba(216,76,61,.3);color:#e08080}
+.cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.cap-item{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);padding:8px 10px}
+.cap-key{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:3px;font-weight:500}
+.cap-val{font-size:12px;color:rgba(255,255,255,.65);line-height:1.5}
+.cuts-list{display:flex;flex-direction:column;gap:4px}
+.cut-item{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:rgba(255,255,255,.65);line-height:1.5}
+.cut-num{font-family:"Bebas Neue",sans-serif;font-size:.85rem;color:var(--gold-dark);min-width:18px}
+.color-bar{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.color-chip{display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,.5)}
+.chip-dot{width:13px;height:13px;border-radius:2px;flex-shrink:0}
+.copy-row{margin-top:1.2rem;display:flex;gap:8px;flex-wrap:wrap}
+.cbtn{font-size:10px;letter-spacing:.15em;text-transform:uppercase;padding:8px 16px;border:1px solid rgba(220,198,111,.25);background:transparent;color:var(--gold);cursor:pointer;font-family:"Barlow",sans-serif;font-weight:500;transition:all .2s}
+.cbtn:hover{background:var(--gold);color:var(--black)}
+.cbtn.done{background:var(--forest);border-color:var(--forest);color:#fff}
+.cbtn2{border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.4)}
+.cbtn2:hover{background:rgba(255,255,255,.05);color:#fff;border-color:rgba(255,255,255,.3)}
+.empty-msg{grid-column:1/-1;text-align:center;padding:5rem;color:rgba(255,255,255,.15);font-family:"DM Serif Display",serif;font-style:italic;font-size:1.2rem}
+footer{padding:2.5rem 6rem;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.f-brand{font-family:"Bebas Neue",sans-serif;font-size:1.3rem;letter-spacing:.1em;color:var(--gold)}
+.f-sub{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.18)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── CAMERA TRAINING ─────────────────────────────────────────────── */
+.cam-section{background:var(--charcoal);border-bottom:1px solid rgba(220,198,111,.1)}
+.cam-header{padding:3.5rem 6rem 0;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.cam-eyebrow{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
+.cam-title{font-family:"Bebas Neue",sans-serif;font-size:clamp(2.5rem,6vw,5rem);line-height:.9;color:var(--white)}
+.cam-title span{color:var(--gold)}
+.cam-right{font-family:"DM Serif Display",serif;font-style:italic;font-size:.95rem;color:rgba(255,255,255,.4);max-width:360px;line-height:1.7;text-align:right}
+.cam-nav{display:flex;gap:0;padding:2rem 6rem 0;overflow-x:auto;scrollbar-width:none}
+.cam-nav::-webkit-scrollbar{display:none}
+.cam-nb{font-family:"Barlow",sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:10px 18px;border:1px solid rgba(255,255,255,.1);border-right:none;background:transparent;color:rgba(255,255,255,.35);cursor:pointer;transition:all .2s;white-space:nowrap}
+.cam-nb:last-child{border-right:1px solid rgba(255,255,255,.1)}
+.cam-nb:hover{background:rgba(255,255,255,.05);color:rgba(255,255,255,.7)}
+.cam-nb.active{background:var(--gold);color:var(--black);border-color:var(--gold);font-weight:600}
+.cam-body{padding:2rem 6rem 4rem}
+.cam-panel{display:none}
+.cam-panel.active{display:block}
+.wu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:rgba(255,255,255,.05)}
+.wu-card{background:var(--black);padding:1.5rem 1.6rem}
+.wu-num{font-family:"Bebas Neue",sans-serif;font-size:2.8rem;color:rgba(220,198,111,.12);line-height:1;margin-bottom:.3rem}
+.wu-title{font-family:"Bebas Neue",sans-serif;font-size:1.2rem;letter-spacing:.04em;color:var(--white);margin-bottom:.3rem}
+.wu-time{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:.6rem}
+.wu-desc{font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.7}
+.wu-drill{margin-top:.7rem;background:rgba(255,255,255,.03);border-left:2px solid var(--gold-dark);padding:7px 10px;font-size:12px;color:rgba(255,255,255,.6);line-height:1.6;font-style:italic}
+.mir-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.05);margin-top:1rem}
+.mir-card{background:var(--black);padding:1.4rem 1.6rem}
+.mc-phase{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:5px}
+.mc-title{font-family:"Bebas Neue",sans-serif;font-size:1.1rem;color:var(--white);margin-bottom:.5rem}
+.mc-steps{list-style:none;display:flex;flex-direction:column;gap:4px}
+.mc-steps li{font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.5;padding-left:14px;position:relative}
+.mc-steps li::before{content:"→";position:absolute;left:0;color:var(--gold-dark);font-size:10px;top:2px}
+.section-intro{font-size:13.5px;color:rgba(255,255,255,.5);line-height:1.8;max-width:680px;margin-bottom:1.2rem}
+.prompt-cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.pcat{font-family:"Barlow",sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;padding:6px 14px;border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.4);cursor:pointer;transition:all .2s}
+.pcat:hover{border-color:var(--gold);color:var(--gold)}
+.pcat.active{background:var(--gold);color:var(--black);border-color:var(--gold);font-weight:600}
+.prompt-timer{display:flex;align-items:center;gap:16px;margin-bottom:1.2rem;padding:14px 18px;background:rgba(220,198,111,.06);border:1px solid rgba(220,198,111,.15)}
+.timer-display{font-family:"Bebas Neue",sans-serif;font-size:2.5rem;color:var(--gold);min-width:80px;transition:color .3s}
+.timer-dur-btns{display:flex;gap:6px}
+.tdur{font-family:"Barlow",sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.4);cursor:pointer;transition:all .2s}
+.tdur:hover{border-color:var(--gold);color:var(--gold)}
+.tdur.active{background:rgba(220,198,111,.2);border-color:var(--gold);color:var(--gold)}
+.tstart{font-family:"Barlow",sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;padding:8px 18px;background:var(--gold);color:var(--black);border:none;cursor:pointer;font-weight:600;transition:all .2s;margin-left:auto}
+.tstart:hover{background:var(--gold-dark)}
+.tstart.running{background:var(--deep-red);color:#fff}
+.prompt-box{background:var(--black);border:1px solid rgba(255,255,255,.08);padding:2rem;margin-bottom:.8rem;min-height:110px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:border-color .2s}
+.prompt-box:hover{border-color:rgba(220,198,111,.3)}
+.prompt-text{font-family:"Bebas Neue",sans-serif;font-size:clamp(1.4rem,3.5vw,2.5rem);color:var(--white);line-height:1.1}
+.prompt-hint{font-family:"DM Serif Display",serif;font-style:italic;font-size:.85rem;color:rgba(255,255,255,.3);margin-top:6px}
+.next-prompt-btn{width:100%;padding:12px;background:rgba(220,198,111,.08);border:1px solid rgba(220,198,111,.15);color:var(--gold);font-family:"Barlow",sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-bottom:1.5rem}
+.next-prompt-btn:hover{background:rgba(220,198,111,.15)}
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:rgba(255,255,255,.05)}
+.rule-card{background:var(--black);padding:1.5rem 1.6rem;border-left:3px solid transparent}
+.rule-card.rb{border-left-color:var(--navy)}.rule-card.re{border-left-color:var(--gold)}
+.rule-card.rv{border-left-color:var(--deep-red)}.rule-card.rp{border-left-color:var(--forest)}
+.rule-card.ren{border-left-color:rgba(255,255,255,.2)}.rule-card.rbr{border-left-color:var(--gold-dark)}
+.rule-num{font-family:"Bebas Neue",sans-serif;font-size:2.2rem;color:rgba(255,255,255,.07);line-height:1;margin-bottom:.2rem}
+.rule-cat{font-size:9px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:.4rem;font-weight:500}
+.rb .rule-cat{color:#7da8e0}.re .rule-cat{color:var(--gold)}.rv .rule-cat{color:#e08080}
+.rp .rule-cat{color:#6dbe8b}.ren .rule-cat{color:rgba(255,255,255,.4)}.rbr .rule-cat{color:var(--gold-dark)}
+.rule-title{font-family:"Bebas Neue",sans-serif;font-size:1.15rem;color:var(--white);margin-bottom:.4rem}
+.rule-desc{font-size:12.5px;color:rgba(255,255,255,.45);line-height:1.7}
+.rule-do{margin-top:.6rem;font-size:12px;color:rgba(255,255,255,.6);line-height:1.5}
+.rule-do::before{content:"✓  ";color:var(--forest)}
+.rule-dont{margin-top:.3rem;font-size:12px;color:rgba(216,76,61,.55);line-height:1.5}
+.rule-dont::before{content:"✗  ";color:var(--deep-red)}
+.rt-list{display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,.05);max-width:780px}
+.rt-item{background:var(--black);display:flex}
+.rt-time{min-width:110px;padding:1.1rem 1.3rem;border-right:1px solid rgba(255,255,255,.05);display:flex;flex-direction:column;justify-content:center}
+.rt-min{font-family:"Bebas Neue",sans-serif;font-size:1.7rem;color:var(--gold);line-height:1}
+.rt-label{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.2)}
+.rt-content{padding:1.1rem 1.4rem;flex:1}
+.rt-title{font-family:"Bebas Neue",sans-serif;font-size:1.05rem;color:var(--white);margin-bottom:.25rem;letter-spacing:.04em}
+.rt-desc{font-size:12.5px;color:rgba(255,255,255,.45);line-height:1.6}
+.rt-tag{display:inline-block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;margin-top:.4rem;border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.25)}
+@media(max-width:768px){.cam-header,.cam-nav,.cam-body{padding-left:1.2rem;padding-right:1.2rem}.cam-right{display:none}.mir-grid{grid-template-columns:1fr}}
+@media(max-width:768px){
+  .hero,.hz-bar,.controls,.main,footer{padding-left:1.2rem;padding-right:1.2rem}
+  .hero{padding-top:4rem}
+  .hero-bg-num,.hz-desc{display:none}
+  .cap-grid,.tone-rules{grid-template-columns:1fr}
+  .cards-grid{grid-template-columns:1fr}
+  .tab{font-size:9px;padding:8px 4px}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <p class="hero-tag">Purpose and Discipline - 2026 Master Bible</p>
+  <h1 class="hero-title">ARIANIT<br><span>HAJRIZI</span></h1>
+  <p class="hero-sub">100 scripts. Full editing guides. B-roll links. Music. Captions. Voice tone map. Toggle humanized mode for raw natural speech.</p>
+  <div class="hero-pills">
+    <span class="hero-pill">Scripts</span>
+    <span class="hero-pill">B-Roll Links</span>
+    <span class="hero-pill">Music</span>
+    <span class="hero-pill">Captions</span>
+    <span class="hero-pill">Voice Tone</span>
+    <span class="hero-pill">Cut Sequence</span>
+    <span class="hero-pill">Humanized Mode</span>
+  </div>
+  <div class="hero-bg-num">100</div>
+</section>
+
+<div class="hz-bar">
+  <span class="hz-badge">NEW</span>
+  <div class="hz-toggle" id="hzToggle" onclick="toggleHumanized()">
+    <div class="hz-switch" id="hzSwitch"></div>
+    <div>
+      <div class="hz-main-label">Humanized Scripts</div>
+      <div class="hz-sub-label">Raw natural speech - how Arianit actually talks</div>
+    </div>
+  </div>
+  <div class="hz-desc">Real voice. Broken sentences. Personal confessions. No AI polish.</div>
+</div>
+
+
+<section class="cam-section">
+  <div class="cam-header">
+    <div>
+      <div class="cam-eyebrow">Before You Hit Record</div>
+      <div class="cam-title">CAMERA<br><span>TRAINING</span></div>
+    </div>
+    <div class="cam-right">Train yourself to speak freely, naturally, and powerfully in front of a lens. Do this before every shoot.</div>
+  </div>
+  <div class="cam-nav">
+    <button class="cam-nb active" onclick="camTab('warmup',this)">🔥 Warm-Up Drills</button>
+    <button class="cam-nb" onclick="camTab('mirror',this)">🪞 Mirror Method</button>
+    <button class="cam-nb" onclick="camTab('freestyle',this)">⚡ Freestyle Prompts</button>
+    <button class="cam-nb" onclick="camTab('rules',this)">📐 Rules of Presence</button>
+    <button class="cam-nb" onclick="camTab('routine',this)">📅 Pre-Shoot Routine</button>
+  </div>
+  <div class="cam-body">
+
+    <div class="cam-panel active" id="cam-warmup">
+      <div class="wu-grid">
+        <div class="wu-card"><div class="wu-num">01</div><div class="wu-title">The Lion Yawn</div><div class="wu-time">⏱ 60 seconds</div><div class="wu-desc">Open your mouth as wide as possible. Hold 3 seconds. Release. Repeat 5 times. Loosens your jaw and eliminates the stiff face that reads as nervous on camera.</div><div class="wu-drill">Say after: "My face is open. My jaw is loose. My voice is free."</div></div>
+        <div class="wu-card"><div class="wu-num">02</div><div class="wu-title">Tongue Twisters</div><div class="wu-time">⏱ 2 minutes</div><div class="wu-desc">Say each line 3 times fast, getting faster. Activates mouth muscles and eliminates the mumbling that kills authority on camera.</div><div class="wu-drill">"Red lorry yellow lorry" · "Unique New York unique New York" · "She sells seashells" · "Discipline drives destiny daily"</div></div>
+        <div class="wu-card"><div class="wu-num">03</div><div class="wu-title">The Hum and Buzz</div><div class="wu-time">⏱ 90 seconds</div><div class="wu-desc">Hum deeply — feel it vibrate in your chest not your throat. Then buzz like a bee with lips closed. This drops your voice into its natural resonant register, making you sound grounded and confident.</div><div class="wu-drill">After humming, say your hook in the same low chest-resonant tone. Notice the difference.</div></div>
+        <div class="wu-card"><div class="wu-num">04</div><div class="wu-title">The Power Stance</div><div class="wu-time">⏱ 2 minutes</div><div class="wu-desc">Feet shoulder-width apart, chest open, chin slightly up, shoulders back. Hold for 2 minutes. This posture changes your hormone levels and how your voice projects.</div><div class="wu-drill">While holding: take 5 slow deep breaths. Exhale longer than you inhale. Feel the shift.</div></div>
+        <div class="wu-card"><div class="wu-num">05</div><div class="wu-title">Eye Contact Drill</div><div class="wu-time">⏱ 2 minutes</div><div class="wu-desc">Put a small dot on your camera lens. Stare at it for 2 minutes while thinking about something you genuinely believe in. Train your eyes not to dart. The lens is a person — treat it like one.</div><div class="wu-drill">Say your hook 5 times while maintaining unbroken eye contact with the dot.</div></div>
+        <div class="wu-card"><div class="wu-num">06</div><div class="wu-title">Breath Reset</div><div class="wu-time">⏱ 2 minutes</div><div class="wu-desc">Breathe in for 4 counts, hold for 4, out for 6. Repeat 6 times. This activates your parasympathetic nervous system. You stop performing and start being present.</div><div class="wu-drill">After the final exhale, speak your first line immediately. Notice how natural it feels.</div></div>
+        <div class="wu-card"><div class="wu-num">07</div><div class="wu-title">Shake It Out</div><div class="wu-time">⏱ 30 seconds</div><div class="wu-desc">Shake your hands, arms, and shoulders vigorously for 30 seconds. This releases nervous energy stored in the body. Athletes do this before every performance. It works.</div><div class="wu-drill">After shaking, stand completely still for 10 seconds. Feel the contrast. That stillness is your camera state.</div></div>
+        <div class="wu-card"><div class="wu-num">08</div><div class="wu-title">The Conviction Read</div><div class="wu-time">⏱ 3 minutes</div><div class="wu-desc">Read your script out loud 3 times: first as a whisper, then normal volume, then like you're talking to someone who desperately needs to hear it. By the third read you're not reading — you're believing.</div><div class="wu-drill">On the third read: put the script down and say as much as you can from memory. Conviction, not perfection.</div></div>
+      </div>
+    </div>
+
+    <div class="cam-panel" id="cam-mirror">
+      <p class="section-intro">The mirror is your first camera. Use it daily for 5–10 minutes before filming. You're not looking at your appearance — you're training your face to communicate naturally and powerfully.</p>
+      <div class="mir-grid">
+        <div class="mir-card"><div class="mc-phase">Phase 1 — 2 minutes</div><div class="mc-title">Silent Presence</div><ul class="mc-steps"><li>Stand 50cm from the mirror. Just look at yourself without speaking.</li><li>Notice where tension lives — jaw, forehead, shoulders. Release each deliberately.</li><li>Keep your gaze on your own eyes. Not your hair. Your eyes.</li><li>Breathe slowly. Don't perform. Just be there.</li><li>Goal: be comfortable in your own stare. This is what the camera sees first.</li></ul></div>
+        <div class="mir-card"><div class="mc-phase">Phase 2 — 2 minutes</div><div class="mc-title">Micro Expression Work</div><ul class="mc-steps"><li>Practice the grounded look — eyes soft, jaw loose, slight forward lean.</li><li>Practice the conviction moment — eyes intense, jaw set, slight pause before speaking.</li><li>Practice the truth pause — say something real, then hold silence. No filling.</li><li>Practice the close — drop your voice, hold the lens, stop speaking before breaking eye contact.</li><li>These 4 looks cover 90% of what makes a reel compelling.</li></ul></div>
+        <div class="mir-card"><div class="mc-phase">Phase 3 — 3 minutes</div><div class="mc-title">Speak to a Real Person</div><ul class="mc-steps"><li>Think of someone who needs to hear your message. A younger brother. A man who's drifting.</li><li>Speak your hook directly to them through the mirror. Not at it. Through it.</li><li>If your eyes soften — good. That's connection.</li><li>If your voice drops naturally — good. That's conviction not performance.</li><li>If you feel something — good. That's what your audience will feel too.</li></ul></div>
+        <div class="mir-card"><div class="mc-phase">Phase 4 — ongoing</div><div class="mc-title">The Kill List</div><ul class="mc-steps"><li>Looking down between sentences — reads as uncertainty. Eyes stay up.</li><li>Nodding while you talk — distracts from the message. Head stays still.</li><li>Touching your face — kills authority. Hands neutral.</li><li>Rushed endings — most men trail off. Your last word should be the heaviest.</li><li>Smiling when it doesn't fit — breaks seriousness. Earn the smile.</li></ul></div>
+      </div>
+    </div>
+
+    <div class="cam-panel" id="cam-freestyle">
+      <p class="section-intro">Hit record. Pick a prompt. Speak for the full time without stopping. The goal is not a perfect reel — it's to train your brain to think and speak simultaneously without freezing. Do this every day for 30 days and your camera anxiety disappears.</p>
+      <div class="prompt-cats">
+        <button class="pcat active" onclick="setPromptCat('all',this)">All</button>
+        <button class="pcat" onclick="setPromptCat('discipline',this)">Discipline</button>
+        <button class="pcat" onclick="setPromptCat('strength',this)">Strength</button>
+        <button class="pcat" onclick="setPromptCat('truth',this)">Truth</button>
+        <button class="pcat" onclick="setPromptCat('faith',this)">Faith</button>
+        <button class="pcat" onclick="setPromptCat('personal',this)">Personal</button>
+        <button class="pcat" onclick="setPromptCat('warmup',this)">Warm-Up</button>
+      </div>
+      <div class="prompt-timer">
+        <div><div style="font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:3px">Timer</div><div class="timer-display" id="timerDisplay">01:00</div></div>
+        <div style="flex:1;padding-left:1rem"><div style="font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:4px">Duration</div><div class="timer-dur-btns"><button class="tdur" onclick="setDur(30,this)">30s</button><button class="tdur active" onclick="setDur(60,this)">60s</button><button class="tdur" onclick="setDur(90,this)">90s</button><button class="tdur" onclick="setDur(120,this)">2min</button></div></div>
+        <button class="tstart" id="timerBtn" onclick="toggleTimer()">GO</button>
+      </div>
+      <div class="prompt-box" onclick="nextPrompt()"><div><div class="prompt-text" id="promptText">Tap to get your prompt</div><div class="prompt-hint" id="promptHint">Click anywhere on this card for a new one</div></div></div>
+      <button class="next-prompt-btn" onclick="nextPrompt()">→ Next Prompt</button>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:rgba(255,255,255,.04)">
+        <div style="background:var(--black);padding:1.1rem 1.3rem"><div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:5px">Rule 1</div><div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--white);margin-bottom:3px">Never stop talking</div><div style="font-size:12px;color:rgba(255,255,255,.4);line-height:1.6">If you blank, say "What I mean is..." or "The point is..." — never go silent. Imperfect speech reads as human.</div></div>
+        <div style="background:var(--black);padding:1.1rem 1.3rem"><div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:5px">Rule 2</div><div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--white);margin-bottom:3px">One idea per take</div><div style="font-size:12px;color:rgba(255,255,255,.4);line-height:1.6">Pick ONE thing you want them to feel. Everything you say serves that one idea. Clarity beats comprehensiveness.</div></div>
+        <div style="background:var(--black);padding:1.1rem 1.3rem"><div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:5px">Rule 3</div><div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--white);margin-bottom:3px">Talk to one person</div><div style="font-size:12px;color:rgba(255,255,255,.4);line-height:1.6">Not everyone watching — one specific person. When you speak to one, everyone feels spoken to. When you speak to all, no one does.</div></div>
+        <div style="background:var(--black);padding:1.1rem 1.3rem"><div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:5px">Rule 4</div><div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--white);margin-bottom:3px">End before you're done</div><div style="font-size:12px;color:rgba(255,255,255,.4);line-height:1.6">Stop 10% before you feel finished. Leave them wanting one more sentence. The moment you over-explain, you lose them.</div></div>
+      </div>
+    </div>
+
+    <div class="cam-panel" id="cam-rules">
+      <div class="rules-grid">
+        <div class="rule-card rb"><div class="rule-num">01</div><div class="rule-cat">Body Language</div><div class="rule-title">Plant Your Feet</div><div class="rule-desc">Movement without purpose reads as nervous energy. Camera amplifies it 10x. Planted feet communicate rootedness and authority.</div><div class="rule-do">Stand still. Weight even. Slight forward lean toward the lens.</div><div class="rule-dont">Don't sway, rock, or constantly shift weight.</div></div>
+        <div class="rule-card re"><div class="rule-num">02</div><div class="rule-cat">Eye Contact</div><div class="rule-title">Talk Through the Lens</div><div class="rule-desc">The lens is not glass — it's the eyes of the person who needs to hear this. When you look at it, you're looking at them. That mental shift changes everything.</div><div class="rule-do">Lock eyes with the lens for full sentences. Break only between thoughts.</div><div class="rule-dont">Don't look down, to the side, or at your screen reflection.</div></div>
+        <div class="rule-card rv"><div class="rule-num">03</div><div class="rule-cat">Voice</div><div class="rule-title">Drop Into Your Chest</div><div class="rule-desc">Most people speak from their throat when nervous — thin and high. Your real voice lives in your chest. Deeper, warmer, more authority. You have to consciously drop into it.</div><div class="rule-do">Hum before filming. Speak slower than feels natural. Let the resonance build.</div><div class="rule-dont">Don't speak at the top of your breath. Don't rush through sentences.</div></div>
+        <div class="rule-card rp"><div class="rule-num">04</div><div class="rule-cat">Silence</div><div class="rule-title">Pauses Are Power</div><div class="rule-desc">Beginners fill silence with filler words. Experienced speakers let silence work for them. A 2-second pause after a powerful line is more impactful than anything you could say.</div><div class="rule-do">After your most important line — stop. Hold eye contact. Let it land.</div><div class="rule-dont">Don't fill silence with um, like, you know. Don't rush to the next thought.</div></div>
+        <div class="rule-card ren"><div class="rule-num">05</div><div class="rule-cat">Energy</div><div class="rule-title">30% More Than Normal</div><div class="rule-desc">Camera flattens energy by about 30%. What feels intense to you reads as normal on screen. You have to consciously calibrate up.</div><div class="rule-do">Film at what feels like 70% — watch it back. You'll look flat. Now go to 100%.</div><div class="rule-dont">Don't confuse energy with loudness. Energy lives in intention, not volume.</div></div>
+        <div class="rule-card rbr"><div class="rule-num">06</div><div class="rule-cat">Breathing</div><div class="rule-title">Breathe With Purpose</div><div class="rule-desc">Anxious breath is shallow and fast — you rush and tighten. Purposeful breath is slow and deep — space to think, power to project, presence to hold.</div><div class="rule-do">Take one slow deep breath before every take. Use breath pauses as beats.</div><div class="rule-dont">Don't start talking before you're settled. Don't hold breath while speaking.</div></div>
+        <div class="rule-card rb"><div class="rule-num">07</div><div class="rule-cat">Hands</div><div class="rule-title">Gesture With Intent</div><div class="rule-desc">Random hand movements distract. Intentional gestures reinforce. Plan 1–2 key gestures per script. Make them deliberate and slightly larger than normal.</div><div class="rule-do">Use gestures to illustrate — not to cope with nervousness.</div><div class="rule-dont">Don't wave hands constantly. Don't touch face or neck. Don't fidget.</div></div>
+        <div class="rule-card re"><div class="rule-num">08</div><div class="rule-cat">Mindset</div><div class="rule-title">You're Sharing, Not Performing</div><div class="rule-desc">Performance anxiety comes from caring what you look like. Presence comes from caring what the listener feels. Shift focus from yourself to the one person who needs this.</div><div class="rule-do">Before every take: ask "Who am I talking to right now?" Hold their face in your mind.</div><div class="rule-dont">Don't think about how you look. Think about the one.</div></div>
+        <div class="rule-card rv"><div class="rule-num">09</div><div class="rule-cat">Endings</div><div class="rule-title">The Last Word Is the Loudest</div><div class="rule-desc">Most creators trail off at the end — voice dropping, energy fading, eyes looking away. This kills the impact of everything before it. Your final word should land hardest.</div><div class="rule-do">Slow down for your last sentence. Let the final word land with full weight. Hold the camera.</div><div class="rule-dont">Don't look away as you finish. Don't let energy drop at the end.</div></div>
+        <div class="rule-card rp"><div class="rule-num">10</div><div class="rule-cat">Repetition</div><div class="rule-title">Take 1 Is Never the Best</div><div class="rule-desc">Every take strips away one more layer of self-consciousness. Take 3 is usually better than take 1. Take 7 is often your real voice. Don't settle for good enough on the first one.</div><div class="rule-do">Do a minimum of 3 takes every shoot. Use the one that feels most natural.</div><div class="rule-dont">Don't stop at the first decent take. Don't keep takes that feel performed.</div></div>
+      </div>
+    </div>
+
+    <div class="cam-panel" id="cam-routine">
+      <p class="section-intro">Do this exact routine before every single shoot. The more consistent your pre-shoot ritual, the faster your brain learns to associate it with confidence and flow.</p>
+      <div class="rt-list">
+        <div class="rt-item"><div class="rt-time"><div class="rt-min">T-30</div><div class="rt-label">min before</div></div><div class="rt-content"><div class="rt-title">Read Your Script Out Loud — Alone</div><div class="rt-desc">Not in your head. Out loud. Full voice. Stand up while you do it. Do it at least twice — once slow, once at pace.</div><div class="rt-tag">Voice + Memory</div></div></div>
+        <div class="rt-item"><div class="rt-time"><div class="rt-min">T-20</div><div class="rt-label">min before</div></div><div class="rt-content"><div class="rt-title">Physical Activation</div><div class="rt-desc">Do something physical for 5 minutes. Pushups, walk, jump. Floods your system with the right chemicals — reduces cortisol, increases testosterone and adrenaline in the right ratios.</div><div class="rt-tag">Body + Energy</div></div></div>
+        <div class="rt-item"><div class="rt-time"><div class="rt-min">T-15</div><div class="rt-label">min before</div></div><div class="rt-content"><div class="rt-title">Warm-Up Drills</div><div class="rt-desc">Lion Yawn → Tongue Twisters → Hum and Buzz → Power Stance. In that order. 5 minutes total. Non-negotiable. The difference between sounding asleep and sounding ready.</div><div class="rt-tag">Voice + Face</div></div></div>
+        <div class="rt-item"><div class="rt-time"><div class="rt-min">T-10</div><div class="rt-label">min before</div></div><div class="rt-content"><div class="rt-title">Mirror Session</div><div class="rt-desc">2 minutes silent presence. Then speak your hook to the mirror 5 times with full conviction each time. Find the version of you that believes what you're about to say — then film that version.</div><div class="rt-tag">Presence + Conviction</div></div></div>
+        <div class="rt-item"><div class="rt-time"><div class="rt-min">T-5</div><div class="rt-label">min before</div></div><div class="rt-content"><div class="rt-title">Breath Reset + Intention</div><div class="rt-desc">4-4-6 breathing for 3 rounds. Then ask: "Who am I speaking to right now?" Hold their face in your mind. Then: "What do I want them to feel?" Lock that answer. That is your intention.</div><div class="rt-tag">Calm + Focus</div></div></div>
+        <div class="rt-item"><div class="rt-time"><div class="rt-min">T-1</div><div class="rt-label">min before</div></div><div class="rt-content"><div class="rt-title">The Shake + The Silence</div><div class="rt-desc">Shake your whole body for 30 seconds. Then stop and stand completely still for 30 seconds. Feel the contrast. That stillness — right after the shake — is your camera state. Hit record from inside that feeling.</div><div class="rt-tag">Release + Presence</div></div></div>
+        <div class="rt-item"><div class="rt-time"><div class="rt-min">GO</div><div class="rt-label">film now</div></div><div class="rt-content"><div class="rt-title">Start Mid-Breath — Don't Wait for Perfect</div><div class="rt-desc">The moment you hit record, start speaking on the exhale. The slight imperfection of starting mid-breath sounds natural and confident. Waiting for the "right moment" is where performance anxiety lives. Just go.</div><div class="rt-tag">Action</div></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="controls">
+  <input class="search-input" id="search" type="text" placeholder="Search scripts..." autocomplete="off">
+  <div class="filters">
+    <button class="fb active" data-p="All" onclick="setFilter(this)">All</button>
+    <button class="fb" data-p="Discipline" onclick="setFilter(this)">Discipline</button>
+    <button class="fb" data-p="Strength" onclick="setFilter(this)">Strength</button>
+    <button class="fb" data-p="Truth" onclick="setFilter(this)">Truth</button>
+    <button class="fb" data-p="God &amp; Faith" onclick="setFilter(this)">God &amp; Faith</button>
+    <button class="fb" data-p="Personal Story" onclick="setFilter(this)">Personal Story</button>
+  </div>
+  <span class="rcount" id="rcount">100 scripts</span>
+</div>
+
+<main class="main"><div class="cards-grid" id="grid"></div></main>
+<footer><div class="f-brand">ARIANIT HAJRIZI</div><div class="f-sub">Master Content Bible 2026</div></footer>
+
+<script>
+// ── STATE ──────────────────────────────────────────────────────────
+let activeFilter = "All";
+let searchTerm = "";
+let humanizedMode = false;
+
+// ── HELPERS ────────────────────────────────────────────────────────
+function pk(pillar){ return (pillar||"").replace(/[\s&]/g,""); }
+const TC = {high:"badge-high",mid:"badge-mid",low:"badge-low",pause:"badge-pause",whisper:"badge-whisper"};
+const TL = {high:"HIGH",mid:"MID",low:"LOW",pause:"PAUSE",whisper:"WHISPER"};
+
+// ── HUMANIZED DATA ─────────────────────────────────────────────────
+const HZ = {};
+HZ[1] = {title:"Stop Waiting to Feel Ready",hook:"Bro. Nobody feels ready. That's literally the whole point.",
+  lines:[{t:"Bro. Nobody feels ready. That is literally the whole point.",tone:"high"},{t:"You are sitting there waiting to feel motivated, waiting for the right moment, waiting for something to click.",tone:"mid"},{t:"It is not coming.",tone:"pause"},{t:"I waited two years. Thinking I would wake up one day and just... feel like it.",tone:"mid"},{t:"That day does not exist.",tone:"high"},{t:"The man who wins is the man who moves when he does not feel like it.",tone:"high"},{t:"That is the whole game. Stop waiting.",tone:"high"}],
+  raw:"Say it like you are talking to your actual friend. The two years - replace with your real number."};
+HZ[2] = {title:"Your Morning Decides Your Day",hook:"The first thing you do in the morning - that is who you are.",
+  lines:[{t:"The first thing you do in the morning - that is who you are.",tone:"high"},{t:"Most guys, first thing they do before they are even awake properly - phone.",tone:"mid"},{t:"Before water. Before prayer. Before even looking out the window.",tone:"mid"},{t:"You are handing your first thought of the day to Instagram.",tone:"high"},{t:"Think about that.",tone:"pause"},{t:"I started doing the opposite. Phone stays face down. Water first. Five minutes of silence.",tone:"mid"},{t:"I am not the same person I was a year ago. And it started there.",tone:"low"}],
+  raw:"Think about that - actually pause and look into the camera. Let them sit with it. Do not rush to the next line."};
+HZ[3] = {title:"You Are Not Lazy",hook:"You are not lazy. I actually do not believe that about you.",
+  lines:[{t:"You are not lazy. I actually do not believe that about you.",tone:"mid"},{t:"Lazy is what we call it when we do not want to look deeper.",tone:"mid"},{t:"The real problem? You have no standard.",tone:"high"},{t:"No line you refuse to cross. No version of yourself you are protecting.",tone:"mid"},{t:"When there is nothing to protect - you drift. Every time.",tone:"mid"},{t:"So the question is not how do I stop being lazy.",tone:"pause"},{t:"The question is - what do I stand for?",tone:"high"},{t:"Answer that. Everything else follows.",tone:"low"}],
+  raw:"Open almost defending them - this builds trust before the real message lands. Earn the lesson."};
+HZ[4] = {title:"The Checklist",hook:"I write three things every night. Just three.",
+  lines:[{t:"I write three things every night. Just three.",tone:"mid"},{t:"Not ten. Not a whole system. Three things that have to happen tomorrow.",tone:"mid"},{t:"And I do not touch my phone in the morning until at least one of them is done.",tone:"high"},{t:"Simple? Yeah.",tone:"pause"},{t:"But you know what is crazy - most guys cannot even do that.",tone:"mid"},{t:"Long lists, big plans, zero follow-through.",tone:"mid"},{t:"Three things. Every night. See what happens to your life in thirty days.",tone:"high"}],
+  raw:"Simple? Yeah - slight self-aware smile. Then the pivot to most guys cannot do it lands harder."};
+HZ[5] = {title:"Comfort Is Killing You Slowly",hook:"Comfort is not the goal. Comfort is the problem.",
+  lines:[{t:"Comfort is not the goal. Comfort is the problem.",tone:"high"},{t:"Every time you choose the easy option - the snooze, the couch, the scroll - you are getting weaker.",tone:"mid"},{t:"Not dramatically. Slowly. A little bit every single day.",tone:"mid"},{t:"I am not saying you need to suffer.",tone:"low"},{t:"I am saying your body and your mind need resistance to grow.",tone:"mid"},{t:"Cold. Early. Heavy. Honest.",tone:"high"},{t:"Pick one this week. Just one. Start there.",tone:"mid"}],
+  raw:"Slow way down on Not dramatically. Slowly. Each word needs space. That contrast with the fast opening is everything."};
+HZ[6] = {title:"No One Is Coming",hook:"I need you to really hear this one.",
+  lines:[{t:"I need you to really hear this one.",tone:"low"},{t:"Nobody is coming to save you.",tone:"low"},{t:"Not your parents. Not a mentor. Not some lucky break.",tone:"mid"},{t:"I spent years - years - waiting for someone to see me and give me a chance.",tone:"mid"},{t:"And while I was waiting, I was getting smaller.",tone:"low"},{t:"The day I accepted that nobody was coming... that was the day I actually started.",tone:"mid"},{t:"It is terrifying at first.",tone:"pause"},{t:"And then it is the most freeing thing you have ever felt.",tone:"low"}],
+  raw:"Years - years - the repetition is intentional. Second years slightly quieter, more personal. This is a confession."};
+HZ[7] = {title:"Do It Bad First",hook:"Your first video is going to be bad. Post it anyway.",
+  lines:[{t:"Your first video is going to be bad. Post it anyway.",tone:"high"},{t:"Your first business idea is going to be rough. Start it anyway.",tone:"high"},{t:"Perfectionism - and I say this with love - is just fear with better branding.",tone:"mid"},{t:"You are not protecting quality. You are protecting yourself from failure.",tone:"mid"},{t:"The guys who are winning right now? They posted their bad stuff.",tone:"high"},{t:"They built on it.",tone:"pause"},{t:"Done beats perfect. Every single time.",tone:"high"}],
+  raw:"I say this with love - actually mean it. Slight smile. Telling the truth to a friend, not attacking."};
+HZ[8] = {title:"The 1 Percent Rule",hook:"I am not asking you to transform overnight. I am asking for one percent.",
+  lines:[{t:"I am not asking you to transform overnight. I am asking for one percent.",tone:"mid"},{t:"One percent better today than yesterday.",tone:"mid"},{t:"That is it.",tone:"pause"},{t:"Wake up ten minutes earlier. Drink one more glass of water. Read five pages.",tone:"mid"},{t:"None of that feels significant. I know.",tone:"low"},{t:"But consistency does something to you that motivation never could.",tone:"mid"},{t:"Give it six months. You will not recognize yourself.",tone:"high"},{t:"And you will wish you started today.",tone:"mid"}],
+  raw:"That is it - dead stop. Let silence hold the moment. The understatement is the entire power of that line."};
+HZ[9] = {title:"Stop Breaking Promises to Yourself",hook:"Every time you break a promise to yourself, you teach yourself something.",
+  lines:[{t:"Every time you break a promise to yourself, you teach yourself something.",tone:"mid"},{t:"You teach yourself that your word - even to yourself - does not mean anything.",tone:"high"},{t:"I will start Monday. Just this once. I deserve a rest.",tone:"low"},{t:"How many times have you said that?",tone:"pause"},{t:"I am not judging - I did the same thing for years.",tone:"mid"},{t:"The shift happens when you keep one small promise. Then another. Then another.",tone:"mid"},{t:"You start to trust yourself again. And that changes everything.",tone:"low"}],
+  raw:"Say the excuses in a slightly different voice - like you are mimicking your past self. Self-aware. Honest."};
+HZ[10] = {title:"Hard Days Are the Point",hook:"I filmed this on one of the hardest days I have had in a while.",
+  lines:[{t:"I filmed this on one of the hardest days I have had in a while.",tone:"low"},{t:"Because I think that is when this matters most.",tone:"mid"},{t:"When things are good, anybody can show up.",tone:"mid"},{t:"The character of a man - real character - is built on the hard days.",tone:"high"},{t:"Not when it is easy. When it is heavy.",tone:"mid"},{t:"Today is hard. I am here anyway.",tone:"pause"},{t:"That is the whole message.",tone:"low"}],
+  raw:"If you actually film this on a hard day - do not clean yourself up. Looking tired is worth more than any production value."};
+HZ[48] = {title:"Most Men Are Sleepwalking",hook:"I want to describe someone to you. Tell me if you recognise him.",
+  lines:[{t:"I want to describe someone to you. Tell me if you recognise him.",tone:"low"},{t:"He wakes up. Grabs his phone before he is even fully awake.",tone:"mid"},{t:"Goes to work at a job he does not care about.",tone:"mid"},{t:"Comes home. Watches something. Scrolls. Sleeps.",tone:"low"},{t:"Repeat. For years. Calling it a life.",tone:"pause"},{t:"That man is not living. He is just waiting.",tone:"low"},{t:"Waiting for what? He does not even know.",tone:"mid"},{t:"Are you that man? Be honest with yourself.",tone:"high"}],
+  raw:"Build this picture slowly. Let each item in the routine land before moving to the next. The recognition should creep up."};
+HZ[60] = {title:"The Truth Nobody Tells Young Men",hook:"Nobody sat me down and told me this. So I am telling you.",
+  lines:[{t:"Nobody sat me down and told me this. So I am telling you.",tone:"low"},{t:"Life is not going to meet you where you are.",tone:"mid"},{t:"It does not care about your potential. Only what you do with it.",tone:"mid"},{t:"The discipline you build now - when nobody is watching, when there is no reward - that is what you will have when it matters.",tone:"high"},{t:"You still have time.",tone:"pause"},{t:"Do not waste it waiting to feel ready.",tone:"high"}],
+  raw:"Use your actual age numbers. Your specific numbers make it personal. Generic numbers make it forgettable."};
+HZ[76] = {title:"Why I Started This",hook:"I want to tell you why I actually started this page.",
+  lines:[{t:"I want to tell you why I actually started this page.",tone:"low"},{t:"Not the polished version. The real one.",tone:"mid"},{t:"A couple of years ago I was drifting. No direction, no discipline, no real sense of who I was.",tone:"mid"},{t:"I was performing a version of myself I thought other people wanted.",tone:"mid"},{t:"And I was exhausted by it.",tone:"low"},{t:"I started this because I needed it myself.",tone:"pause"},{t:"If it helps one person not lose two years the way I did - it is worth it.",tone:"high"}],
+  raw:"Film this when you are in a real honest state. Not after a great day - after a normal quiet reflective one."};
+HZ[85] = {title:"Kosovo and Where I Come From",hook:"Growing up in Kosovo taught me things you cannot learn in a classroom.",
+  lines:[{t:"Growing up in Kosovo taught me things you cannot learn in a classroom.",tone:"mid"},{t:"I watched my parents work with nothing and build something.",tone:"mid"},{t:"Not because they were motivated. Because they had no choice.",tone:"high"},{t:"That is where I learned what real resilience looks like.",tone:"mid"},{t:"It does not look like a motivational quote.",tone:"mid"},{t:"It looks like getting up tomorrow and doing it again.",tone:"high"},{t:"I carry that with me. And it is the most valuable thing I own.",tone:"low"}],
+  raw:"Replace the general lines with YOUR specific memories. What you actually saw. The detail is what makes it powerful."};
+HZ[100] = {title:"Why I Will Never Stop",hook:"People ask me why I keep going. Here is the honest answer.",
+  lines:[{t:"People ask me why I keep going. Here is the honest answer.",tone:"low"},{t:"Some days I do not want to.",tone:"low"},{t:"Some days I question whether any of this matters.",tone:"low"},{t:"And then I get a message from someone who says this changed something for me.",tone:"mid"},{t:"And I remember.",tone:"pause"},{t:"I keep going for the man who feels lost and has not told anyone yet.",tone:"high"},{t:"I keep going because I was that man.",tone:"mid"},{t:"So I will never stop.",tone:"high"}],
+  raw:"Some days I do not want to - do not perform this. Say it like it is true. Because it probably is."};
+
+// ── SCRIPT LIBRARY ─────────────────────────────────────────────────
+const SCRIPTS = [
+{id:1,pillar:"Discipline",title:"Stop Waiting to Feel Ready",hook:"Nobody ever feels ready. That is the trap.",lines:[{t:"Nobody ever feels ready. That is the trap.",tone:"high"},{t:"You keep waiting for the perfect moment, the right mood, the motivation.",tone:"mid"},{t:"But discipline is not about feeling ready.",tone:"mid"},{t:"It is about moving anyway.",tone:"pause"},{t:"The man who acts before he is ready is the man who wins.",tone:"high"},{t:"Stop waiting. Start now.",tone:"high"}]},
+{id:2,pillar:"Discipline",title:"Your Morning Decides Your Day",hook:"What you do in the first 30 minutes defines everything.",lines:[{t:"What you do in the first 30 minutes defines everything.",tone:"high"},{t:"Most men wake up and immediately grab their phone.",tone:"mid"},{t:"They hand their morning to someone else before they even stand up.",tone:"mid"},{t:"Wake up. Drink water. Move your body. Set your intention.",tone:"mid"},{t:"Own your morning,",tone:"pause"},{t:"or someone else will.",tone:"high"}]},
+{id:3,pillar:"Discipline",title:"You Are Not Lazy",hook:"You are not lazy. You have no standard.",lines:[{t:"You are not lazy. You have no standard.",tone:"high"},{t:"Lazy is what happens when you have nothing to protect.",tone:"mid"},{t:"No mission. No identity. No line you refuse to cross.",tone:"mid"},{t:"Build a standard for yourself.",tone:"pause"},{t:"Decide who you are and refuse to fall below it.",tone:"mid"},{t:"That is where discipline is born.",tone:"low"}]},
+{id:4,pillar:"Discipline",title:"The Checklist",hook:"Every night I write 3 things I must do tomorrow.",lines:[{t:"Every night I write 3 things I must do tomorrow.",tone:"mid"},{t:"Not 10. Not 20. Three.",tone:"mid"},{t:"And I do not rest until they are done.",tone:"high"},{t:"Most men have long lists and short follow-through.",tone:"mid"},{t:"Simplify. Execute. Repeat.",tone:"high"},{t:"That is discipline in practice.",tone:"low"}]},
+{id:5,pillar:"Discipline",title:"Comfort Is Killing You Slowly",hook:"Comfort is not the reward. Comfort is the enemy.",lines:[{t:"Comfort is not the reward. Comfort is the enemy.",tone:"high"},{t:"Every time you choose comfort, you choose weakness.",tone:"mid"},{t:"Your body gets softer. Your mind gets slower. Your standards drop.",tone:"mid"},{t:"I am not saying punish yourself.",tone:"low"},{t:"I am saying choose hard more often.",tone:"mid"},{t:"Cold. Early. Heavy. Honest.",tone:"high"},{t:"That is how you build a man.",tone:"low"}]},
+{id:6,pillar:"Discipline",title:"No One Is Coming",hook:"No one is coming to save you.",lines:[{t:"No one is coming to save you.",tone:"low"},{t:"Not your parents. Not your friends. Not luck.",tone:"mid"},{t:"The man who understands this is terrified at first.",tone:"low"},{t:"Then he becomes free.",tone:"pause"},{t:"Because once you stop waiting for rescue, you start building.",tone:"mid"},{t:"This is your responsibility. Own it.",tone:"mid"}]},
+{id:7,pillar:"Discipline",title:"Do It Bad First",hook:"Done is better than perfect. Always.",lines:[{t:"Done is better than perfect. Always.",tone:"high"},{t:"Perfectionism is procrastination in disguise.",tone:"mid"},{t:"You are not protecting quality - you are protecting your ego from failure.",tone:"mid"},{t:"Do it bad. Do it ugly. Ship it.",tone:"high"},{t:"Then improve.",tone:"pause"},{t:"The man who acts imperfectly beats the man who plans perfectly every time.",tone:"mid"}]},
+{id:8,pillar:"Discipline",title:"The 1 Percent Rule",hook:"You do not need to be twice as good. Just 1 percent better every day.",lines:[{t:"You do not need to be twice as good. Just 1 percent better every day.",tone:"mid"},{t:"Most men think transformation is dramatic.",tone:"mid"},{t:"It is not. It is quiet.",tone:"pause"},{t:"One extra rep. One earlier alarm. One book finished.",tone:"mid"},{t:"In a year you will not recognize yourself.",tone:"high"},{t:"Start today. Not Monday. Today.",tone:"high"}]},
+{id:9,pillar:"Discipline",title:"Stop Breaking Promises to Yourself",hook:"The most damaging lies are the ones you tell yourself.",lines:[{t:"The most damaging lies are the ones you tell yourself.",tone:"mid"},{t:"I will start tomorrow. Just this once. I deserve a break.",tone:"low"},{t:"Every broken promise to yourself weakens your self-trust.",tone:"mid"},{t:"And a man who does not trust himself cannot lead anything.",tone:"high"},{t:"Keep small promises. Then big ones.",tone:"pause"},{t:"That is how you build integrity with yourself.",tone:"low"}]},
+{id:10,pillar:"Discipline",title:"Hard Days Are the Point",hook:"The hard days are not obstacles. They are the training.",lines:[{t:"The hard days are not obstacles. They are the training.",tone:"high"},{t:"When everything feels heavy - that is exactly when it matters most.",tone:"mid"},{t:"Anyone can show up when it is easy.",tone:"low"},{t:"The man who shows up on the worst days becomes unbreakable.",tone:"high"},{t:"Today might be hard. Show up anyway.",tone:"high"}]}
+];
+
+// Pillar defaults for scripts 11-100
+const P = {
+  Discipline:{broll:[{desc:"Gym training - early morning",link:"https://www.pexels.com/search/videos/gym+morning+training/"},{desc:"Man working focused",link:"https://www.pexels.com/search/videos/man+focused+working/"},{desc:"Sunrise new day",link:"https://www.pexels.com/search/videos/sunrise+morning+cinematic/"}],music:{name:"Driving Instrumental - No Lyrics",why:"Keeps focus and energy without competing with voice.",links:[{label:"YouTube",url:"https://www.youtube.com/results?search_query=driving+instrumental+no+lyrics+motivational",cls:"yt"},{label:"Epidemic Sound",url:"https://www.epidemicsound.com/search/?term=driving+motivational+no+lyrics"}]},captions:{style:"ALL CAPS WHITE - direct and clear",font:"Monument Bold",size:"Large",position:"Center",highlight:"Key word in GOLD #DCC66F",animation:"Hard slam - beat sync"},cuts:["Open with b-roll 3s","Face delivers with conviction","Key line gets b-roll","End: hold face 2s music out"],colors:["#1A1A1A","#FFFFFF","#DCC66F"],toneRules:{open:"Grounded and direct.",peak:"Rise on the mission statement.",drop:"Drop on reflective moments.",close:"End slow and final.",speed:"Match the urgency of the topic.",breath:"One breath between major thoughts."}},
+  Strength:{broll:[{desc:"Man training alone purposeful",link:"https://www.pexels.com/search/videos/man+training+alone/"},{desc:"Solitude man in nature",link:"https://www.pexels.com/search/videos/man+nature+strong+solitude/"},{desc:"Mirror honest reflection",link:"https://www.pexels.com/search/videos/man+mirror+reflection/"}],music:{name:"Deep Steady Beat - No Lyrics",why:"Controlled and powerful - like the message.",links:[{label:"YouTube",url:"https://www.youtube.com/results?search_query=deep+steady+beat+no+lyrics+strength",cls:"yt"},{label:"Epidemic Sound",url:"https://www.epidemicsound.com/search/?term=deep+steady+powerful+no+lyrics"}]},captions:{style:"ALL CAPS WHITE - authority",font:"Monument Bold",size:"Large",position:"Center",highlight:"Key noun in Deep Navy or Gold",animation:"Steady pop - grounded entry"},cuts:["Open b-roll 3-4s","Face steady pace","Nature b-roll on key line","End: hold 3s music fades"],colors:["#20375C","#FFFFFF","#DCC66F"],toneRules:{open:"Grounded and authoritative.",peak:"Rise on the core strength statement.",drop:"Drop on humble reflective moments.",close:"End steady and final.",speed:"Controlled - strength does not rush.",breath:"One deliberate breath before the closing line."}},
+  Truth:{broll:[{desc:"Dark cinematic empty road",link:"https://www.pexels.com/search/videos/dark+cinematic+empty+road/"},{desc:"Man with phone reality check",link:"https://www.pexels.com/search/videos/man+phone+reality/"},{desc:"Man confronting self mirror",link:"https://www.pexels.com/search/videos/man+confronting+self+mirror/"}],music:{name:"Cinematic Tension - Dark Build",why:"Uncomfortable truth needs uncomfortable music.",links:[{label:"YouTube",url:"https://www.youtube.com/results?search_query=cinematic+dark+tension+no+copyright+build",cls:"yt"},{label:"Epidemic Sound",url:"https://www.epidemicsound.com/search/?term=cinematic+dark+tension"}]},captions:{style:"ALL CAPS HIGH CONTRAST - confrontational",font:"Monument Bold",size:"Large",position:"Center",highlight:"Disruptor word in BRIGHT RED #D84C3D",animation:"Hard cut aggressive entry"},cuts:["Dark b-roll open mood","Face confrontational but caring","Cut to reality b-roll on key line","End: hold let the truth sit"],colors:["#8B1E1E","#FFFFFF","#DCC66F"],toneRules:{open:"Uncomfortable but caring.",peak:"The hard truth - full conviction.",drop:"Drop on the list of consequences.",close:"End quiet - invitation not anger.",speed:"Medium-aggressive.",breath:"Pause before the most uncomfortable truth."}},
+  "God & Faith":{broll:[{desc:"Sunrise golden sacred light",link:"https://www.pexels.com/search/videos/sunrise+golden+sacred/"},{desc:"Hands in prayer morning light",link:"https://www.pexels.com/search/videos/hands+prayer+light/"},{desc:"Ocean or forest creation",link:"https://www.pexels.com/search/videos/ocean+forest+nature+peaceful/"}],music:{name:"Peaceful Sacred Ambient - No Vocals",why:"Sacred and grounded. Not church-y - spiritual.",links:[{label:"YouTube",url:"https://www.youtube.com/results?search_query=sacred+ambient+peaceful+no+vocals+no+copyright",cls:"yt"},{label:"Epidemic Sound",url:"https://www.epidemicsound.com/search/?term=sacred+ambient+peaceful"}]},captions:{style:"DM Serif Italic - gentle reverent",font:"DM Serif Display Italic",size:"Medium - unhurried",position:"Center",highlight:"GOD in warm sand gold",animation:"Slow fade 0.6s like dawn"},cuts:["Sunrise b-roll open 5s","Face calm sincere tone","Sacred imagery b-roll mid","End nature again peaceful close"],colors:["#E8DCC6","#DCC66F","#1A1A1A"],toneRules:{open:"Calm and warm - morning reminder.",peak:"No shouting. Peak is still measured.",drop:"Quietest lines carry most weight.",close:"Very low warm confident - at peace.",speed:"Slow and intentional - prayer energy.",breath:"One visible slow breath after the central truth."}},
+  "Personal Story":{broll:[{desc:"Behind scenes real and personal",link:"https://www.pexels.com/search/videos/behind+scenes+personal+real/"},{desc:"Hometown or Kosovo roots",link:"https://www.pexels.com/search/videos/hometown+roots+nostalgic/"},{desc:"Man walking forward purposeful",link:"https://www.pexels.com/search/videos/man+walking+forward+purpose/"}],music:{name:"Warm Acoustic Personal Journey",why:"Personal real human. No performance.",links:[{label:"YouTube",url:"https://www.youtube.com/results?search_query=warm+acoustic+personal+journey+no+copyright",cls:"yt"},{label:"Epidemic Sound",url:"https://www.epidemicsound.com/search/?term=warm+acoustic+personal+journey"}]},captions:{style:"Minimal - face carries it",font:"Monument for payoffs only",size:"Medium",position:"Bottom",highlight:"Most personal line in forest green",animation:"Simple fade"},cuts:["One long take if possible","Personal b-roll mid","End face hold 4s warmth"],colors:["#1E4D2E","#FFFFFF","#E8DCC6"],toneRules:{open:"Vulnerable and honest - no performance.",peak:"The invitation or revelation - genuine warmth.",drop:"Shame-free honest low moments.",close:"End on warmth and invitation.",speed:"Slow and personal.",breath:"Natural breathing - authenticity over polish."}}
+};
+
+const extraScripts = [
+  {id:11,pillar:"Discipline",title:"Your Phone Is Not Rest",hook:"Scrolling is not rest. It is avoidance.",lines:[{t:"Scrolling is not rest. It is avoidance.",tone:"mid"},{t:"After a long day your brain needs silence not more stimulation.",tone:"mid"},{t:"Put the phone down.",tone:"pause"},{t:"Sit with your thoughts.",tone:"low"},{t:"The discomfort you feel in silence is where self-awareness grows.",tone:"mid"},{t:"The men who can sit with themselves become the men who lead.",tone:"high"}]},
+  {id:12,pillar:"Discipline",title:"Discipline Over Motivation",hook:"Motivation leaves. Discipline stays.",lines:[{t:"Motivation leaves. Discipline stays.",tone:"high"},{t:"Motivation is a feeling. Feelings change.",tone:"mid"},{t:"Discipline is a decision you make regardless of how you feel.",tone:"mid"},{t:"Build a system. Follow it. Every day.",tone:"high"},{t:"That is the game.",tone:"low"}]},
+  {id:13,pillar:"Discipline",title:"Boredom Is a Skill",hook:"You cannot focus because you trained yourself to need stimulation.",lines:[{t:"You cannot focus because you trained yourself to need stimulation.",tone:"mid"},{t:"Every time you picked up your phone when bored you weakened your attention.",tone:"mid"},{t:"Boredom is not the enemy. It is the training ground.",tone:"pause"},{t:"Sit with boredom. Let your mind work.",tone:"low"},{t:"Focus is a muscle. Train it.",tone:"high"}]},
+  {id:14,pillar:"Discipline",title:"Identity First",hook:"The problem is not your habits. It is your identity.",lines:[{t:"The problem is not your habits. It is your identity.",tone:"high"},{t:"Say I am trying to wake up early and you will fail.",tone:"mid"},{t:"Say I am someone who wakes up early and you show up.",tone:"high"},{t:"Decide who you are first. The habits follow automatically.",tone:"mid"}]},
+  {id:15,pillar:"Discipline",title:"The Night Before",hook:"Your tomorrow is built tonight.",lines:[{t:"Your tomorrow is built tonight.",tone:"mid"},{t:"Most men waste their evenings on distraction.",tone:"mid"},{t:"Plan tomorrow. Prepare your space. Sleep early.",tone:"mid"},{t:"A prepared man wakes up with purpose.",tone:"high"},{t:"An unprepared man wakes up and reacts.",tone:"low"},{t:"Be the man who planned ahead.",tone:"mid"}]},
+  {id:16,pillar:"Discipline",title:"Say No More",hook:"Every yes to the wrong thing is a no to what matters.",lines:[{t:"Every yes to something unimportant is a no to something that matters.",tone:"high"},{t:"Your time is not unlimited.",tone:"mid"},{t:"The disciplined man says no without guilt.",tone:"mid"},{t:"Because he knows what he is protecting.",tone:"low"},{t:"Guard your time like your life depends on it.",tone:"high"}]},
+  {id:17,pillar:"Discipline",title:"Systems Beat Goals",hook:"Goals tell you where to go. Systems get you there.",lines:[{t:"Goals tell you where to go. Systems get you there.",tone:"high"},{t:"Most men obsess over the goal and ignore the process.",tone:"mid"},{t:"Build a system for your health, your money, your mind.",tone:"mid"},{t:"Trust the process and execute daily.",tone:"mid"},{t:"The goal takes care of itself.",tone:"low"}]},
+  {id:18,pillar:"Discipline",title:"Stop Complaining",hook:"Every second complaining is a second stolen from building.",lines:[{t:"Every second complaining is a second stolen from building.",tone:"high"},{t:"Complaining feels good because it gives you an audience for your pain.",tone:"mid"},{t:"But it changes nothing.",tone:"pause"},{t:"The man who complains stays stuck.",tone:"mid"},{t:"Complain less. Build more.",tone:"high"}]},
+  {id:19,pillar:"Discipline",title:"Repeat Until It Is Who You Are",hook:"At first forced. Then routine. Then identity.",lines:[{t:"At first it is forced.",tone:"low"},{t:"Then it is routine.",tone:"mid"},{t:"Then it is identity.",tone:"high"},{t:"Every disciplined man started out feeling fake.",tone:"mid"},{t:"Keep going anyway. The repetition is the transformation.",tone:"mid"},{t:"Do it enough and it stops being effort - it becomes you.",tone:"high"}]},
+  {id:20,pillar:"Discipline",title:"Tired Is Not an Excuse",hook:"You are tired. Good. Do it tired.",lines:[{t:"You are tired. Good.",tone:"mid"},{t:"Do it tired.",tone:"high"},{t:"Tired does not mean stop. Tired means you have been working.",tone:"mid"},{t:"The strong man adjusts his pace but keeps moving.",tone:"high"},{t:"Push a little further.",tone:"high"}]},
+  {id:21,pillar:"Strength",title:"Silence Is Strength",hook:"The loudest man in the room is usually the weakest.",lines:[{t:"The loudest man in the room is usually the weakest.",tone:"low"},{t:"He is performing because he is insecure.",tone:"low"},{t:"Real strength is quiet. It just is.",tone:"whisper"},{t:"Become the man whose presence speaks louder than his words.",tone:"mid"}]},
+  {id:22,pillar:"Strength",title:"Emotional Control",hook:"The man who controls his emotions controls his life.",lines:[{t:"The man who controls his emotions controls his life.",tone:"high"},{t:"Anger is not strength. It is weakness wearing a mask.",tone:"mid"},{t:"A strong man feels deeply but chooses when and how to respond.",tone:"mid"},{t:"Train the pause between what happens and how you respond.",tone:"pause"},{t:"Everything changes when you do.",tone:"low"}]},
+  {id:23,pillar:"Strength",title:"Alone Time Is Not Weakness",hook:"Solitude is where strength is rebuilt.",lines:[{t:"Solitude is where strength is rebuilt.",tone:"mid"},{t:"Most men cannot sit alone with their thoughts.",tone:"mid"},{t:"They need noise because silence forces honesty.",tone:"mid"},{t:"Learn to be alone without being lonely.",tone:"pause"},{t:"That is where real self-knowledge begins.",tone:"low"}]},
+  {id:24,pillar:"Strength",title:"Carry Your Own Weight",hook:"Stop putting your problems on other people.",lines:[{t:"Stop putting your problems on other people.",tone:"high"},{t:"The weak man externalizes everything.",tone:"mid"},{t:"The strong man picks up what is his and carries it.",tone:"high"},{t:"No performance. No excuses. Just ownership.",tone:"pause"},{t:"Carry your weight. Then carry more.",tone:"high"}]},
+  {id:25,pillar:"Strength",title:"Pressure Makes Diamonds",hook:"You do not get strong without resistance.",lines:[{t:"You do not get strong without resistance.",tone:"mid"},{t:"Muscle does not grow without stress.",tone:"mid"},{t:"Character does not develop without difficulty.",tone:"mid"},{t:"Every hard moment is shaping you into something.",tone:"high"},{t:"Stop asking for less pressure. Ask for more capacity.",tone:"high"}]},
+  {id:26,pillar:"Strength",title:"Physical Strength Matters",hook:"Your body is a statement about your discipline.",lines:[{t:"Your body is a statement about your discipline.",tone:"high"},{t:"Train not to look good. Train to be capable.",tone:"high"},{t:"A fit body is a disciplined mind made visible.",tone:"mid"},{t:"Capable men take up the right kind of space.",tone:"mid"}]},
+  {id:27,pillar:"Strength",title:"Who You Are Under Pressure",hook:"You do not know who you are until you are under pressure.",lines:[{t:"You do not know who you are until you are under pressure.",tone:"mid"},{t:"Anyone can be calm when life is smooth.",tone:"low"},{t:"But when things fall apart - who are you?",tone:"high"},{t:"That moment reveals everything.",tone:"mid"},{t:"You compress and get stronger.",tone:"high"}]},
+  {id:28,pillar:"Strength",title:"Leadership Starts at Home",hook:"You cannot lead others if you cannot lead yourself.",lines:[{t:"You cannot lead others if you cannot lead yourself.",tone:"high"},{t:"Look at your own life first.",tone:"pause"},{t:"Are your habits in order? Your word? Your health?",tone:"mid"},{t:"Leadership is not a title. It is a standard you live by.",tone:"high"},{t:"Start with yourself.",tone:"low"}]},
+  {id:29,pillar:"Strength",title:"Do Not Explain Yourself",hook:"The man who constantly explains himself is afraid.",lines:[{t:"The man who constantly explains himself is afraid.",tone:"mid"},{t:"A strong man moves. He decides. He acts.",tone:"high"},{t:"He does not require your approval to believe in himself.",tone:"mid"},{t:"Stop explaining. Start doing.",tone:"pause"},{t:"Your results will speak for you.",tone:"low"}]},
+  {id:30,pillar:"Strength",title:"Stop Seeking Validation",hook:"The moment you stop needing approval is the moment you become free.",lines:[{t:"The moment you stop needing approval is the moment you become free.",tone:"high"},{t:"Most men are performing for other people.",tone:"mid"},{t:"The strong man knows who he is regardless of opinion.",tone:"high"},{t:"Build that certainty.",tone:"low"}]},
+  {id:31,pillar:"Strength",title:"Fail Forward",hook:"Failure is not the opposite of success. It is part of it.",lines:[{t:"Failure is not the opposite of success. It is part of it.",tone:"high"},{t:"Every man who built something failed many times first.",tone:"mid"},{t:"The difference is what they did after they fell.",tone:"mid"},{t:"Fail fast. Learn faster. Get up.",tone:"high"}]},
+  {id:32,pillar:"Strength",title:"Protect Your Peace",hook:"Peace is not passive. It is something you fight for.",lines:[{t:"Peace is not passive. It is something you fight for.",tone:"high"},{t:"You protect it by saying no to chaos.",tone:"mid"},{t:"Peace requires boundaries. And boundaries require strength.",tone:"mid"},{t:"Guard yours.",tone:"low"}]},
+  {id:33,pillar:"Strength",title:"Your Circle Reflects You",hook:"Show me your five closest friends. I will show you your future.",lines:[{t:"Show me your five closest friends. I will show you your future.",tone:"high"},{t:"Weak men are surrounded by yes-men.",tone:"mid"},{t:"Strong men surround themselves with people who challenge them.",tone:"high"},{t:"Elevate your circle or get a smaller one.",tone:"mid"},{t:"Choose carefully.",tone:"low"}]},
+  {id:34,pillar:"Strength",title:"The Mirror Test",hook:"Look in the mirror and ask - are you proud of this man?",lines:[{t:"Look in the mirror and ask - are you proud of this man?",tone:"mid"},{t:"Not his appearance. His character.",tone:"mid"},{t:"Does he do what he says he will do?",tone:"high"},{t:"If the answer is no - that is not shame. That is direction.",tone:"pause"},{t:"Now you know what to fix.",tone:"mid"}]},
+  {id:35,pillar:"Strength",title:"Real Confidence",hook:"Confidence is not thinking you are better. It is being okay even if you are not.",lines:[{t:"Confidence is not thinking you are better than everyone.",tone:"mid"},{t:"It is being okay even if you are not.",tone:"mid"},{t:"Real confidence is inner - not performance.",tone:"mid"},{t:"Build it through action, not affirmation.",tone:"high"}]},
+  {id:36,pillar:"Strength",title:"Men Do Not Drift",hook:"A man without direction becomes a danger to himself.",lines:[{t:"A man without direction becomes a danger to himself.",tone:"mid"},{t:"Drifting looks harmless at first.",tone:"low"},{t:"But drift long enough and you lose yourself.",tone:"mid"},{t:"Men need a mission, a standard, a direction.",tone:"high"},{t:"Choose yours or life will choose for you.",tone:"mid"}]},
+  {id:37,pillar:"Strength",title:"Accountability",hook:"Find someone who tells you the truth, not what you want to hear.",lines:[{t:"Find someone who tells you the truth, not what you want to hear.",tone:"mid"},{t:"Flattery is comfortable but it is poison.",tone:"mid"},{t:"Be that person too.",tone:"pause"},{t:"Accountability is a gift. Most men never get it.",tone:"mid"}]},
+  {id:38,pillar:"Strength",title:"Small Acts Build Big Men",hook:"Character is built in the small moments no one sees.",lines:[{t:"Character is built in the small moments no one sees.",tone:"low"},{t:"When no one is watching. When there is no reward.",tone:"low"},{t:"Do you still do the right thing?",tone:"mid"},{t:"Those invisible moments add up to who you become.",tone:"mid"},{t:"Choose well when no one is looking.",tone:"high"}]},
+  {id:39,pillar:"Strength",title:"Be Someone's Example",hook:"Someone is watching you more than you know.",lines:[{t:"Someone is watching you more than you know.",tone:"mid"},{t:"You are already an example. The only question is what kind.",tone:"high"},{t:"Live in a way that makes the men around you want to rise.",tone:"mid"},{t:"Your standard becomes their possibility.",tone:"high"}]},
+  {id:40,pillar:"Strength",title:"Hard Work Is Not Optional",hook:"Talent without work is just potential. And potential means nothing.",lines:[{t:"Talent without work is just potential. And potential means nothing.",tone:"high"},{t:"Average men build empires through consistency.",tone:"high"},{t:"Work is not optional. It is the price of admission.",tone:"high"},{t:"Pay it daily.",tone:"mid"}]},
+  {id:41,pillar:"Truth",title:"Social Media Is a Highlight Reel",hook:"You are comparing your life to someone else's performance.",lines:[{t:"You are comparing your life to someone else's performance.",tone:"high"},{t:"Instagram is not reality. It is a curated fiction.",tone:"mid"},{t:"Filtered. Staged. Edited.",tone:"high"},{t:"Log off. Live. Build something worth actually having.",tone:"high"}]},
+  {id:42,pillar:"Truth",title:"Nobody Talks About This",hook:"Nobody talks about this because it is uncomfortable.",lines:[{t:"Nobody talks about this because it is uncomfortable.",tone:"mid"},{t:"But it is making you weaker.",tone:"high"},{t:"It destroys real intimacy, real motivation, real drive.",tone:"mid"},{t:"This is a real war happening in silence.",tone:"low"}]},
+  {id:43,pillar:"Truth",title:"You Are Addicted to Comfort",hook:"You are not tired. You are comfortable.",lines:[{t:"You are not tired. You are comfortable.",tone:"high"},{t:"There is a difference.",tone:"pause"},{t:"The restless feeling you have is your potential knocking.",tone:"high"},{t:"Answer it.",tone:"high"}]},
+  {id:44,pillar:"Truth",title:"The Algorithm Wants You Weak",hook:"The algorithm profits from your attention. Not your growth.",lines:[{t:"The algorithm profits from your attention. Not your growth.",tone:"high"},{t:"It feeds you outrage, comparison, and dopamine hits.",tone:"mid"},{t:"You are the product.",tone:"pause"},{t:"Use social media - do not let it use you.",tone:"high"}]},
+  {id:45,pillar:"Truth",title:"Masculinity Is Not Toxic",hook:"They want you ashamed of being a man. Do not be.",lines:[{t:"They want you to be ashamed of being a man. Do not be.",tone:"high"},{t:"Strength is not violence. Leadership is not control.",tone:"mid"},{t:"Real masculinity is protection, purpose, and provision.",tone:"high"},{t:"Be a good man. Unapologetically.",tone:"mid"}]},
+  {id:46,pillar:"Truth",title:"Your Feelings Are Not Facts",hook:"Just because you feel it does not make it true.",lines:[{t:"Just because you feel it does not make it true.",tone:"mid"},{t:"Feelings are information, not instructions.",tone:"high"},{t:"Acknowledge them. Then act from reason, not emotion.",tone:"mid"},{t:"Master your inner narrative.",tone:"high"}]},
+  {id:47,pillar:"Truth",title:"Nobody Owes You Anything",hook:"The sooner you accept this the freer you become.",lines:[{t:"The sooner you accept this the freer you become.",tone:"mid"},{t:"Nobody owes you opportunity. Nobody owes you recognition.",tone:"high"},{t:"When you let go of entitlement you stop waiting.",tone:"mid"},{t:"And you start building.",tone:"high"}]},
+  {id:48,pillar:"Truth",title:"Most Men Are Sleepwalking",hook:"Wake up. Scroll. Work for someone else. Sleep. Repeat.",lines:[{t:"They wake up, scroll, work for someone else's dream, sleep. Repeat.",tone:"low"},{t:"For 40 years. And call it a life.",tone:"pause"},{t:"Are you awake? Or are you sleepwalking through yours?",tone:"high"},{t:"Did you actually live?",tone:"low"}]},
+  {id:49,pillar:"Truth",title:"Become Worth Committing To",hook:"Men are not afraid of commitment. They fear becoming someone worth it.",lines:[{t:"Men are not afraid of commitment.",tone:"mid"},{t:"They are afraid of becoming someone worth committing to.",tone:"high"},{t:"Be someone with direction, standards, stability.",tone:"mid"},{t:"The right relationship follows the right man.",tone:"mid"}]},
+  {id:50,pillar:"Truth",title:"Victimhood Keeps You Stuck",hook:"Bad things happened. But staying a victim is a choice.",lines:[{t:"Bad things happened to you. That is real.",tone:"mid"},{t:"But staying a victim is a choice.",tone:"high"},{t:"You get to keep the wound OR build your life.",tone:"high"},{t:"Not both. Choose the life.",tone:"high"}]},
+  {id:51,pillar:"Truth",title:"Question Your Escapes",hook:"If you need it to relax that is information.",lines:[{t:"If you need it to relax that is information.",tone:"mid"},{t:"It numbs the discomfort you should be processing.",tone:"mid"},{t:"Sober men feel more, think clearer, build faster.",tone:"high"},{t:"Question your relationship with escape.",tone:"mid"}]},
+  {id:52,pillar:"Truth",title:"Stop Living for the Weekend",hook:"If you hate 5 days to enjoy 2 you have a countdown not a life.",lines:[{t:"If you hate 5 days to enjoy 2 you do not have a life.",tone:"high"},{t:"You have a countdown.",tone:"mid"},{t:"You do not need a different weekend.",tone:"mid"},{t:"You need a different week.",tone:"high"}]},
+  {id:53,pillar:"Truth",title:"Your Ego Is Not Your Friend",hook:"Ego protects your pride and destroys your growth.",lines:[{t:"Ego protects your pride and destroys your growth.",tone:"high"},{t:"It tells you you are too good to ask for help.",tone:"mid"},{t:"The most dangerous lies are wrapped in confidence.",tone:"high"},{t:"Kill your ego. Feed your character.",tone:"pause"}]},
+  {id:54,pillar:"Truth",title:"Fear of Failure Is Fear of Life",hook:"If you never risk failure you never risk anything real.",lines:[{t:"If you never risk failure you never risk anything real.",tone:"mid"},{t:"A safe life is a small life.",tone:"high"},{t:"Safety is just fear with a better PR agent.",tone:"high"},{t:"Risk something. Fail at something. Prove you can get up.",tone:"high"}]},
+  {id:55,pillar:"Truth",title:"No One Remembers the Comfortable Man",hook:"Legacy is not built in comfort zones.",lines:[{t:"Legacy is not built in comfort zones.",tone:"mid"},{t:"Nobody remembers the man who played it safe.",tone:"mid"},{t:"What do you want to leave behind?",tone:"mid"},{t:"Start building it now.",tone:"high"}]},
+  {id:56,pillar:"Truth",title:"Growth Costs Friendships",hook:"Growth will cost you some friendships. Pay the price.",lines:[{t:"Growth will cost you some friendships. Pay the price.",tone:"high"},{t:"Your growth makes them uncomfortable.",tone:"mid"},{t:"Wish them well. Keep moving.",tone:"mid"},{t:"Your future requires a different circle.",tone:"high"}]},
+  {id:57,pillar:"Truth",title:"Stop Medicating With Food",hook:"Eating when bored is avoidance not comfort.",lines:[{t:"Eating when you are bored or sad is not comfort. It is avoidance.",tone:"mid"},{t:"You are not hungry - you are uncomfortable.",tone:"mid"},{t:"Sit with the discomfort. Feel it.",tone:"low"},{t:"Then decide what your body actually needs.",tone:"low"}]},
+  {id:58,pillar:"Truth",title:"You Do Not Need More Information",hook:"You do not have an information problem. You have an action problem.",lines:[{t:"You do not have an information problem. You have an action problem.",tone:"high"},{t:"You know what to do.",tone:"pause"},{t:"Now do it.",tone:"high"},{t:"Knowledge without action is entertainment.",tone:"mid"}]},
+  {id:59,pillar:"Truth",title:"The Phone Is a Pacifier",hook:"You reach for your phone the second you feel discomfort.",lines:[{t:"You reach for your phone the second you feel discomfort.",tone:"high"},{t:"Boredom? Phone. Anxiety? Phone. Awkward silence? Phone.",tone:"mid"},{t:"Put it down. Sit with yourself.",tone:"pause"},{t:"Become someone who does not need to escape.",tone:"mid"}]},
+  {id:60,pillar:"Truth",title:"The Truth Nobody Tells Young Men",hook:"Nobody told you this. So I am telling you now.",lines:[{t:"Nobody told you this when you were young. So I am telling you now.",tone:"low"},{t:"Life rewards the disciplined.",tone:"mid"},{t:"No one is going to hand you anything.",tone:"high"},{t:"But if you work - genuinely work - you can build almost anything.",tone:"high"},{t:"Start now while you still have time.",tone:"mid"}]},
+  {id:61,pillar:"God & Faith",title:"God Before the Phone",hook:"Before you check Instagram - pray.",lines:[{t:"Before you check Instagram - pray.",tone:"mid"},{t:"Before you check your notifications - check your heart.",tone:"mid"},{t:"Give the first moments to God. Not to the world.",tone:"pause"},{t:"The world can wait.",tone:"low"}]},
+  {id:62,pillar:"God & Faith",title:"Faith Is Not Weakness",hook:"Faith takes more courage than pride.",lines:[{t:"Faith takes more courage than pride.",tone:"mid"},{t:"Choosing to believe is one of the bravest things a man can do.",tone:"high"},{t:"Do not let the world shame you out of your faith.",tone:"mid"}]},
+  {id:63,pillar:"God & Faith",title:"Prayer Changes You",hook:"I do not pray to change God's mind. I pray to change mine.",lines:[{t:"I do not pray to change God's mind. I pray to change mine.",tone:"low"},{t:"Prayer is not a vending machine. It is alignment.",tone:"mid"},{t:"The man who prays regularly is more grounded.",tone:"mid"}]},
+  {id:64,pillar:"God & Faith",title:"Gratitude Is a Discipline",hook:"You cannot complain and be grateful at the same time.",lines:[{t:"You cannot complain and be grateful at the same time.",tone:"mid"},{t:"Choose one.",tone:"pause"},{t:"Thank God for the hard times too. They shaped you.",tone:"mid"}]},
+  {id:65,pillar:"God & Faith",title:"Surrender Is Not Giving Up",hook:"Surrendering to God is not weakness. It is wisdom.",lines:[{t:"Surrendering to God is not weakness. It is wisdom.",tone:"mid"},{t:"The man who grips everything finds only exhaustion.",tone:"mid"},{t:"Let go of what is not yours to carry.",tone:"low"}]},
+  {id:66,pillar:"God & Faith",title:"Your Character Is Your Worship",hook:"How you treat people is your real prayer.",lines:[{t:"How you treat people is your real prayer.",tone:"mid"},{t:"If you live without integrity that is your actual relationship with God.",tone:"high"},{t:"Your character is your worship. Be a man worth imitating.",tone:"high"}]},
+  {id:67,pillar:"God & Faith",title:"Purpose From God",hook:"A man with God has direction even when confused.",lines:[{t:"A man without purpose drifts.",tone:"low"},{t:"A man with God has direction even when confused.",tone:"mid"},{t:"Trust the process even when you cannot see the plan.",tone:"mid"},{t:"Purpose does not require full clarity - just the next step.",tone:"high"}]},
+  {id:68,pillar:"God & Faith",title:"Forgive - It Is for You",hook:"Holding onto bitterness does not hurt them. It imprisons you.",lines:[{t:"Holding onto bitterness does not hurt them. It imprisons you.",tone:"high"},{t:"Forgiveness is refusing to let it control your future.",tone:"high"},{t:"Let it go.",tone:"low"}]},
+  {id:69,pillar:"God & Faith",title:"Trust God With the Outcome",hook:"Do your part. Then trust.",lines:[{t:"Do your part. Then trust.",tone:"mid"},{t:"You are responsible for the effort. God is responsible for the outcome.",tone:"mid"},{t:"Work hard. Be faithful. Release the result.",tone:"mid"},{t:"Peace lives in the space between effort and surrender.",tone:"low"}]},
+  {id:70,pillar:"God & Faith",title:"Men of God Are Strong",hook:"The most disciplined men I know are men of faith.",lines:[{t:"The most disciplined men I know are men of faith.",tone:"mid"},{t:"When you answer to God the standard is higher.",tone:"high"},{t:"Faith does not make you soft. It makes you anchored.",tone:"high"}]},
+  {id:71,pillar:"God & Faith",title:"Rest Is Obedience",hook:"Rest is not laziness. It is obedience.",lines:[{t:"Rest is not laziness. It is obedience.",tone:"mid"},{t:"A man who never rests eventually breaks.",tone:"high"},{t:"Rest is part of the system. Honor it.",tone:"low"}]},
+  {id:72,pillar:"God & Faith",title:"Who You Are in Private",hook:"God sees what no one else sees. Make that your standard.",lines:[{t:"God sees what no one else sees. Make that your standard.",tone:"high"},{t:"Integrity is doing the right thing when only God is watching.",tone:"high"},{t:"Be that man consistently. And everything else will align.",tone:"low"}]},
+  {id:73,pillar:"God & Faith",title:"For the Struggling Man",hook:"If you are in a dark place right now - this is for you.",lines:[{t:"If you are in a dark place right now - this is for you.",tone:"low"},{t:"You are not too far gone. You are not forgotten.",tone:"mid"},{t:"Darkness is not the destination - it is the corridor.",tone:"mid"},{t:"God meets you where you are.",tone:"high"}]},
+  {id:74,pillar:"God & Faith",title:"Gratitude Before the Ask",hook:"Before you ask God for anything - thank him for everything.",lines:[{t:"Before you ask God for anything - thank him for everything.",tone:"low"},{t:"Health. Time. Breath. Another day.",tone:"mid"},{t:"Thank him first. A grateful man is a powerful man.",tone:"high"}]},
+  {id:75,pillar:"God & Faith",title:"Faith Without Works",hook:"Faith without action is just wishful thinking.",lines:[{t:"Faith without action is just wishful thinking.",tone:"mid"},{t:"God blesses men who move.",tone:"high"},{t:"You pray AND you work. That combination is unstoppable.",tone:"high"}]},
+  {id:76,pillar:"Personal Story",title:"Why I Started This",hook:"I want to tell you why I actually started this page.",lines:[{t:"I want to tell you why I actually started this page.",tone:"low"},{t:"Not the polished version. The real one.",tone:"mid"},{t:"A couple of years ago I was drifting. No direction, no discipline.",tone:"mid"},{t:"I started this because I needed it myself.",tone:"pause"},{t:"If it helps one person not lose two years the way I did - it is worth it.",tone:"high"}]},
+  {id:77,pillar:"Personal Story",title:"The Worst Year of My Life",hook:"I had a year that broke me. Here is what I learned.",lines:[{t:"I had a year that broke me. Here is what I learned.",tone:"low"},{t:"I grew because I decided to stop running from the pain.",tone:"high"},{t:"The breaking is the beginning.",tone:"mid"},{t:"If you are in it right now - hold on.",tone:"high"}]},
+  {id:78,pillar:"Personal Story",title:"What My Father Taught Me",hook:"My father showed me what strength looks like without a word.",lines:[{t:"My father showed me what strength looks like even without a word.",tone:"low"},{t:"Men teach through action. Your presence is instruction.",tone:"mid"},{t:"Be the man your future son would be proud to study.",tone:"high"}]},
+  {id:79,pillar:"Personal Story",title:"I Was Addicted to Approval",hook:"I spent years doing everything to be liked. It was exhausting.",lines:[{t:"I spent years doing everything to be liked. It was exhausting.",tone:"low"},{t:"Building a version of myself everyone except me actually wanted.",tone:"mid"},{t:"The day I stopped - I started becoming real.",tone:"high"},{t:"Your approval is the only one that matters.",tone:"high"}]},
+  {id:80,pillar:"Personal Story",title:"The Day I Chose Discipline",hook:"There was a specific moment when I decided to change.",lines:[{t:"There was a specific moment when I decided to change.",tone:"low"},{t:"I did not have everything figured out.",tone:"mid"},{t:"I just decided I could not stay the same anymore.",tone:"high"},{t:"Your moment might be today. Let this be it.",tone:"high"}]},
+  {id:81,pillar:"Personal Story",title:"My Morning - For Real",hook:"Here is what my actual morning looks like. No filter.",lines:[{t:"Here is what my actual morning looks like. No filter.",tone:"mid"},{t:"Wake up early. No snooze. Water before phone.",tone:"mid"},{t:"Prayer or silence. Move my body. Then work.",tone:"low"},{t:"Not complicated. Just consistent.",tone:"high"}]},
+  {id:82,pillar:"Personal Story",title:"The Book That Changed Me",hook:"I read a book that changed the way I see myself as a man.",lines:[{t:"I read a book that changed the way I see myself as a man.",tone:"mid"},{t:"It gave language to things I felt but could not express.",tone:"mid"},{t:"Reading is not soft. It is one of the sharpest tools a man has.",tone:"high"}]},
+  {id:83,pillar:"Personal Story",title:"I Used to Hate Exercise",hook:"I used to hate the gym. Here is how I made it part of who I am.",lines:[{t:"I used to hate the gym.",tone:"low"},{t:"I stopped trying to love it and started just showing up.",tone:"mid"},{t:"Every session is a reminder that I do hard things.",tone:"high"},{t:"From aesthetics to identity - that shift changed everything.",tone:"high"}]},
+  {id:84,pillar:"Personal Story",title:"When I Lost a Friend",hook:"Losing someone close taught me something about time I cannot forget.",lines:[{t:"Losing someone close taught me something about time I cannot forget.",tone:"low"},{t:"How fast it goes. How quietly it disappears.",tone:"low"},{t:"Honor the people in your life while you have them.",tone:"mid"},{t:"And honor the time you have left by using it.",tone:"high"}]},
+  {id:85,pillar:"Personal Story",title:"Kosovo and Where I Come From",hook:"Growing up in Kosovo taught me things you cannot learn in a classroom.",lines:[{t:"Growing up in Kosovo taught me things you cannot learn in a classroom.",tone:"mid"},{t:"I watched my parents work with nothing and build something.",tone:"mid"},{t:"Not because they were motivated. Because they had no choice.",tone:"high"},{t:"I carry that with me. It is the most valuable thing I own.",tone:"low"}]},
+  {id:86,pillar:"Personal Story",title:"The Relationship That Taught Me Most",hook:"The most important relationship taught me about myself.",lines:[{t:"The most important relationship I had taught me about myself, not her.",tone:"low"},{t:"I learned where I was selfish, where I was weak, where I hid.",tone:"mid"},{t:"Relationships are mirrors.",tone:"pause"},{t:"Every relationship is a curriculum if you are willing to study.",tone:"high"}]},
+  {id:87,pillar:"Personal Story",title:"I Almost Quit",hook:"There was a point where I almost stopped everything.",lines:[{t:"There was a point where I almost stopped everything.",tone:"low"},{t:"I stayed because quitting would have confirmed my worst fear.",tone:"mid"},{t:"So I stayed. And slowly things started to move.",tone:"mid"},{t:"Do not quit in the valley.",tone:"high"}]},
+  {id:88,pillar:"Personal Story",title:"What I Eat in a Day",hook:"Simple real food for a disciplined life.",lines:[{t:"Simple real food for a disciplined life.",tone:"mid"},{t:"I eat clean, consistent, and with intention.",tone:"mid"},{t:"Food is fuel. Treat it like it matters.",tone:"high"}]},
+  {id:89,pillar:"Personal Story",title:"The Habit That Changed Everything",hook:"One small habit changed almost everything else.",lines:[{t:"One small habit changed almost everything else.",tone:"mid"},{t:"When I started doing this daily, other habits followed.",tone:"mid"},{t:"Discipline is contagious even within your own life.",tone:"high"},{t:"Start with one thing. Do it every day. Watch what happens.",tone:"high"}]},
+  {id:90,pillar:"Personal Story",title:"Letter to My Younger Self",hook:"If I could talk to 16-year-old me here is what I would say.",lines:[{t:"If I could go back and talk to 16-year-old me here is what I would say.",tone:"low"},{t:"Stop trying to fit in. You will not - and that is good.",tone:"mid"},{t:"Discipline is not punishment - it is the path to freedom.",tone:"high"},{t:"Your future self is grateful you kept going.",tone:"mid"}]},
+  {id:91,pillar:"Personal Story",title:"What Brotherhood Means to Me",hook:"I used to think I had friends. Then I learned what real brotherhood is.",lines:[{t:"I used to think I had friends.",tone:"low"},{t:"Then I learned what real brotherhood is.",tone:"mid"},{t:"Brothers tell you the truth when lying would be easier.",tone:"high"},{t:"Build that kind of brotherhood deliberately.",tone:"high"}]},
+  {id:92,pillar:"Personal Story",title:"The Day I Started Praying",hook:"I did not grow up praying. Here is how that changed.",lines:[{t:"I did not grow up praying.",tone:"low"},{t:"A man who talks to God regularly is more centered.",tone:"mid"},{t:"I am not telling you what to believe.",tone:"pause"},{t:"I am telling you what changed my life.",tone:"high"}]},
+  {id:93,pillar:"Personal Story",title:"Fitness Changed My Mind First",hook:"I did not go to the gym to change my body. I went to change my thoughts.",lines:[{t:"I did not go to the gym to change my body. I went to change my thoughts.",tone:"low"},{t:"Every set was a negotiation with the weaker version of myself.",tone:"mid"},{t:"After months I did not just look different.",tone:"mid"},{t:"I thought differently.",tone:"high"}]},
+  {id:94,pillar:"Personal Story",title:"I Left the Wrong Environment",hook:"The place you are in can be the thing holding you back.",lines:[{t:"The place you are in can be the thing holding you back.",tone:"mid"},{t:"Leaving was not giving up.",tone:"pause"},{t:"It was choosing my future over my comfort.",tone:"high"},{t:"Sometimes the most disciplined thing you can do is leave.",tone:"high"}]},
+  {id:95,pillar:"Personal Story",title:"Consistency Over 6 Months",hook:"Six months of small daily actions changed my entire life.",lines:[{t:"Six months of small daily actions changed my entire life.",tone:"mid"},{t:"No dramatic event. No lucky break.",tone:"mid"},{t:"Just 180 days of showing up.",tone:"high"},{t:"What are you consistent about?",tone:"mid"}]},
+  {id:96,pillar:"Personal Story",title:"The Question That Woke Me Up",hook:"Someone asked me one question and I had no answer.",lines:[{t:"Someone asked me one question and I had no answer.",tone:"low"},{t:"What are you working toward?",tone:"mid"},{t:"I opened my mouth and nothing came out.",tone:"low"},{t:"That was the moment I decided to change.",tone:"mid"},{t:"Do you have an answer to that question?",tone:"high"}]},
+  {id:97,pillar:"Personal Story",title:"My Weekly Review",hook:"Every Sunday I ask myself these 5 questions.",lines:[{t:"Every Sunday I ask myself these 5 questions.",tone:"mid"},{t:"Did I keep my word? Did I train? Did I eat well?",tone:"mid"},{t:"Did I give time to God? Did I move toward my mission?",tone:"mid"},{t:"Simple. Non-negotiable. Every week.",tone:"high"}]},
+  {id:98,pillar:"Personal Story",title:"When I Felt Most Lost",hook:"There is a version of me that could have gone very wrong.",lines:[{t:"There is a version of me that could have gone very wrong.",tone:"low"},{t:"I am not proud of that season.",tone:"low"},{t:"But I am grateful for it.",tone:"mid"},{t:"Your low point is not your final point.",tone:"high"}]},
+  {id:99,pillar:"Personal Story",title:"What I Am Building in 2026",hook:"Here is my mission for the rest of this year.",lines:[{t:"Here is my mission for the rest of this year.",tone:"mid"},{t:"I am building this in public so you can hold me accountable.",tone:"mid"},{t:"This is the long game.",tone:"pause"},{t:"I am in it.",tone:"high"}]},
+  {id:100,pillar:"Personal Story",title:"Why I Will Never Stop",hook:"People ask me why I keep going. Here is the honest answer.",lines:[{t:"People ask me why I keep going. Here is the honest answer.",tone:"low"},{t:"Some days I do not want to.",tone:"low"},{t:"Some days I question whether any of this matters.",tone:"low"},{t:"And then I get a message from someone who says this changed something for me.",tone:"mid"},{t:"And I remember.",tone:"pause"},{t:"I keep going for the man who feels lost and has not told anyone yet.",tone:"high"},{t:"I keep going because I was that man.",tone:"mid"},{t:"So I will never stop.",tone:"high"}]}
+];
+
+// Merge SCRIPTS + extraScripts, attach pillar defaults
+const ALL = [...SCRIPTS, ...extraScripts].sort((a,b)=>a.id-b.id).map(s=>{
+  const pd = P[s.pillar]||P["Discipline"];
+  return {broll:pd.broll, music:pd.music, captions:pd.captions, cuts:pd.cuts, colors:pd.colors, toneRules:pd.toneRules, ...s};
+});
+
+// ── WAVEFORM ──────────────────────────────────────────────────────
+function drawWave(canvas, lines){
+  if(!canvas||!lines||!lines.length) return;
+  const W=canvas.width=canvas.offsetWidth||320, H=canvas.height=80;
+  const ctx=canvas.getContext("2d");
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle="rgba(255,255,255,.03)"; ctx.fillRect(0,0,W,H);
+  const vals={high:.9,mid:.5,low:.18,pause:.08,whisper:.04};
+  const profile=lines.map(l=>vals[l.tone]||.5);
+  const g=ctx.createLinearGradient(0,0,W,0);
+  g.addColorStop(0,"#20375c"); g.addColorStop(.4,"#dcc66f");
+  g.addColorStop(.7,"#d84c3d"); g.addColorStop(1,"#dcc66f");
+  const bw=W/profile.length;
+  profile.forEach((v,i)=>{
+    const bh=Math.max(3,v*H*.82);
+    ctx.fillStyle=g; ctx.globalAlpha=.1+v*.7;
+    ctx.fillRect(i*bw+bw*.1,(H-bh)/2,bw*.75,bh);
+  });
+  ctx.globalAlpha=1;
+  ctx.beginPath(); ctx.strokeStyle="rgba(220,198,111,.6)"; ctx.lineWidth=1.5;
+  profile.forEach((v,i)=>{
+    const x=i*bw+bw/2, y=H-(v*H*.78)-(H*.1);
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+}
+
+// ── BUILD CARD ────────────────────────────────────────────────────
+function buildCard(raw){
+  const s = (humanizedMode && HZ[raw.id]) ? {...raw, ...HZ[raw.id]} : raw;
+  const p=pk(s.pillar);
+  const brollH=(s.broll||[]).map(b=>'<div class="broll-item"><div class="broll-desc">'+b.desc+'</div><a class="broll-link" href="'+b.link+'" target="_blank">Search on Pexels</a></div>').join("");
+  const m=s.music||{};
+  const mH=(m.links||[]).map(l=>'<a class="mlink '+(l.cls||"")+'" href="'+l.url+'" target="_blank">'+l.label+"</a>").join("");
+  const cap=s.captions||{};
+  const cutH=(s.cuts||[]).map((c,i)=>'<div class="cut-item"><span class="cut-num">'+(i+1)+"</span><span>"+c+"</span></div>").join("");
+  const colH=(s.colors||[]).map(c=>'<span class="color-chip"><span class="chip-dot" style="background:'+c+'"></span>'+c+"</span>").join("");
+  const tr=s.toneRules||{open:"Deliver with conviction.",peak:"Rise on the key statement.",drop:"Lower on reflective lines.",close:"End slow and final.",speed:"Match pillar energy.",breath:"Breathe between major thoughts."};
+  const lH=(s.lines||[]).map(l=>'<div class="line-item"><div class="line-text">'+l.t+'</div><span class="line-badge '+(TC[l.tone]||"badge-mid")+'">'+(TL[l.tone]||"MID")+"</span></div>").join("");
+  const hzBadge = (humanizedMode && HZ[raw.id]) ? '<span class="hz-on-badge">HUMANIZED</span>' : "";
+  const rawNote = s.raw ? '<div class="raw-note"><span class="raw-note-label">Director Note for Arianit</span>'+s.raw+"</div>" : "";
+
+  return '<div class="card" id="card-'+s.id+'">'
+    +'<div class="card-accent acc-'+p+'"></div>'
+    +'<div class="card-head" onclick="toggle('+s.id+')">'
+    +'<div class="card-row"><span class="card-id">'+String(s.id).padStart(2,"0")+'</span><span class="ptag ptag-'+p+'">'+s.pillar+hzBadge+"</span></div>"
+    +'<div class="card-title">'+(s.title||"Script "+s.id)+"</div>"
+    +'<div class="card-hook">'+(s.hook||"")+"</div>"
+    +"</div>"
+    +'<button class="toggle-btn" onclick="toggle('+s.id+')"><span class="tarr">&rarr;</span>&nbsp; Open Full Guide</button>'
+    +'<div class="card-body">'
+    +'<div class="tabs">'
+    +'<button class="tab active" onclick="switchTab('+s.id+',\'script\',this)">&#128218; Script</button>'
+    +'<button class="tab" onclick="switchTab('+s.id+',\'tone\',this)">&#127897; Voice Tone</button>'
+    +'<button class="tab" onclick="switchTab('+s.id+',\'edit\',this)">&#127916; Editing</button>'
+    +"</div>"
+    +'<div class="tab-pane active" id="tp-script-'+s.id+'">'
+    +'<div class="s-label">Hook - Say this first</div>'
+    +'<div class="s-hook">'+(s.hook||"")+"</div>"
+    +'<div class="s-label">Full Script</div>'
+    +'<div class="s-script">'+(s.lines||[]).map(l=>l.t).join("\n")+"</div>"
+    +rawNote
+    +'<div class="copy-row"><button class="cbtn" id="cb-'+s.id+'" onclick="copyScript('+s.id+')">Copy Script</button></div>'
+    +"</div>"
+    +'<div class="tab-pane" id="tp-tone-'+s.id+'">'
+    +'<div class="s-label">Voice Energy Map</div>'
+    +'<div class="waveform-wrap"><canvas class="waveform-canvas" id="wc-'+s.id+'"></canvas>'
+    +'<div class="tone-labels"><span>START</span><span>MIDDLE</span><span>END</span></div></div>'
+    +'<div class="tone-markers"><span class="tone-marker tm-high">HIGH</span><span class="tone-marker tm-mid">MID</span><span class="tone-marker tm-low">LOW</span><span class="tone-marker tm-pause">PAUSE</span><span class="tone-marker tm-whisper">WHISPER</span></div>'
+    +'<div class="tone-rules">'
+    +'<div class="tone-rule"><div class="tr-key">Opening</div><div class="tr-val">'+tr.open+"</div></div>"
+    +'<div class="tone-rule"><div class="tr-key">Peak Moment</div><div class="tr-val">'+tr.peak+"</div></div>"
+    +'<div class="tone-rule"><div class="tr-key">Drop</div><div class="tr-val">'+tr.drop+"</div></div>"
+    +'<div class="tone-rule"><div class="tr-key">Closing</div><div class="tr-val">'+tr.close+"</div></div>"
+    +'<div class="tone-rule"><div class="tr-key">Speed</div><div class="tr-val">'+tr.speed+"</div></div>"
+    +'<div class="tone-rule"><div class="tr-key">Breathing</div><div class="tr-val">'+tr.breath+"</div></div>"
+    +"</div>"
+    +'<div class="s-label" style="margin-top:1.2rem">Line by Line Delivery</div>'
+    +'<div class="script-lines">'+lH+"</div>"
+    +"</div>"
+    +'<div class="tab-pane" id="tp-edit-'+s.id+'">'
+    +'<div class="e-head"><div class="e-icon" style="background:rgba(32,55,92,.4)">&#127916;</div><span class="e-label">B-Roll - Pexels Search Links</span></div>'
+    +'<div class="broll-list">'+brollH+"</div>"
+    +'<div class="e-head"><div class="e-icon" style="background:rgba(139,30,30,.3)">&#127925;</div><span class="e-label">Music</span></div>'
+    +'<div class="music-box"><div class="music-name">'+(m.name||"")+'</div><div class="music-why">'+(m.why||"")+'</div><div class="music-links">'+mH+"</div></div>"
+    +'<div class="e-head"><div class="e-icon" style="background:rgba(30,77,46,.3)">&#9997;</div><span class="e-label">Captions</span></div>'
+    +'<div class="cap-grid">'
+    +'<div class="cap-item"><div class="cap-key">Style</div><div class="cap-val">'+(cap.style||"")+"</div></div>"
+    +'<div class="cap-item"><div class="cap-key">Font</div><div class="cap-val">'+(cap.font||"")+"</div></div>"
+    +'<div class="cap-item"><div class="cap-key">Size</div><div class="cap-val">'+(cap.size||"")+"</div></div>"
+    +'<div class="cap-item"><div class="cap-key">Position</div><div class="cap-val">'+(cap.position||"")+"</div></div>"
+    +'<div class="cap-item"><div class="cap-key">Highlight</div><div class="cap-val">'+(cap.highlight||"")+"</div></div>"
+    +'<div class="cap-item"><div class="cap-key">Animation</div><div class="cap-val">'+(cap.animation||"")+"</div></div>"
+    +"</div>"
+    +'<div class="e-head"><div class="e-icon" style="background:rgba(194,168,74,.15)">&#9986;</div><span class="e-label">Cut Sequence</span></div>'
+    +'<div class="cuts-list">'+cutH+"</div>"
+    +'<div class="s-label" style="margin-top:1rem">Color Palette</div>'
+    +'<div class="color-bar">'+colH+"</div>"
+    +'<div class="copy-row"><button class="cbtn cbtn2" onclick="copyEdit('+s.id+')">Copy Edit Guide</button></div>'
+    +"</div></div></div>";
+}
+
+// ── RENDER ────────────────────────────────────────────────────────
+function render(){
+  const grid=document.getElementById("grid");
+  const term=searchTerm.toLowerCase();
+  const filtered=ALL.filter(s=>{
+    const pm=activeFilter==="All"||s.pillar===activeFilter;
+    const sm=!term||(s.title||"").toLowerCase().includes(term)||(s.hook||"").toLowerCase().includes(term)||(s.pillar||"").toLowerCase().includes(term);
+    return pm&&sm;
+  });
+  document.getElementById("rcount").textContent=filtered.length+" scripts";
+  if(!filtered.length){grid.innerHTML='<div class="empty-msg">No results found.</div>';return;}
+  grid.innerHTML=filtered.map(buildCard).join("");
+}
+
+// ── INTERACTIONS ──────────────────────────────────────────────────
+function toggle(id){
+  const c=document.getElementById("card-"+id);
+  c.classList.toggle("open");
+  if(c.classList.contains("open")){
+    const s=ALL.find(x=>x.id===id);
+    const cv=document.getElementById("wc-"+id);
+    const lines=(humanizedMode&&HZ[id])?HZ[id].lines:s.lines;
+    if(cv&&lines) setTimeout(()=>drawWave(cv,lines),60);
+  }
+}
+
+function switchTab(id,tab,btn){
+  ["script","tone","edit"].forEach(t=>{
+    const tp=document.getElementById("tp-"+t+"-"+id);
+    if(tp) tp.classList.remove("active");
+  });
+  const tp=document.getElementById("tp-"+tab+"-"+id);
+  if(tp) tp.classList.add("active");
+  btn.closest(".tabs").querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  if(tab==="tone"){
+    const s=ALL.find(x=>x.id===id);
+    const cv=document.getElementById("wc-"+id);
+    const lines=(humanizedMode&&HZ[id])?HZ[id].lines:s.lines;
+    if(cv&&lines) setTimeout(()=>drawWave(cv,lines),60);
+  }
+}
+
+function toggleHumanized(){
+  humanizedMode=!humanizedMode;
+  document.getElementById("hzSwitch").classList.toggle("on",humanizedMode);
+  render();
+}
+
+function setFilter(btn){
+  activeFilter=btn.getAttribute("data-p");
+  document.querySelectorAll(".fb").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+}
+
+function copyScript(id){
+  const raw=ALL.find(x=>x.id===id);
+  const s=(humanizedMode&&HZ[id])?{...raw,...HZ[id]}:raw;
+  const text="#"+s.id+" - "+s.title+"\nPillar: "+s.pillar+"\n\nHOOK:\n"+s.hook+"\n\nSCRIPT:\n"+(s.lines||[]).map(l=>l.t).join("\n")+(s.raw?"\n\nDIRECTOR NOTE:\n"+s.raw:"");
+  navigator.clipboard.writeText(text);
+  const btn=document.getElementById("cb-"+id);
+  btn.textContent="Copied!"; btn.classList.add("done");
+  setTimeout(()=>{btn.textContent="Copy Script";btn.classList.remove("done");},2000);
+}
+
+function copyEdit(id){
+  const s=ALL.find(x=>x.id===id);
+  const lines=["#"+s.id+" EDITING - "+s.title,"","B-ROLL:",...(s.broll||[]).map(b=>"  - "+b.desc+" -> "+b.link),"","MUSIC: "+(s.music||{}).name||"","Why: "+(s.music||{}).why||"","","CUTS:",...(s.cuts||[]).map((c,i)=>"  "+(i+1)+". "+c),"","COLORS: "+(s.colors||[]).join(", ")];
+  navigator.clipboard.writeText(lines.join("\n"));
+  event.target.textContent="Copied!"; event.target.classList.add("done");
+  setTimeout(()=>{event.target.textContent="Copy Edit Guide";event.target.classList.remove("done");},2000);
+}
+
+document.getElementById("search").addEventListener("input",e=>{searchTerm=e.target.value;render();});
+render();
+
+// ── CAMERA TRAINING ───────────────────────────────────────────────
+function camTab(tab, btn){
+  document.querySelectorAll(".cam-panel").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".cam-nb").forEach(b=>b.classList.remove("active"));
+  document.getElementById("cam-"+tab).classList.add("active");
+  btn.classList.add("active");
+}
+
+const PROMPTS = {
+  discipline:[
+    {text:"Talk about a time you chose comfort over discipline. What did it cost you?",hint:"Be specific. Real moments hit harder than general advice."},
+    {text:"What does your morning routine look like right now? What should it look like?",hint:"Walk through it step by step. No filter."},
+    {text:"Name one habit you keep breaking. Why do you keep breaking it?",hint:"Honest. No performance."},
+    {text:"What does discipline mean to you in your own words?",hint:"Don't use quotes. Use your life."},
+    {text:"Describe the last time you did something hard when you didn't want to.",hint:"How did it feel before, during, and after?"},
+    {text:"What would your life look like in 1 year if you were fully disciplined?",hint:"Paint the picture. Make it real."},
+    {text:"What's the difference between discipline and punishment?",hint:"Most men confuse these. Break it down."},
+    {text:"What's one standard you've set that you refuse to break?",hint:"Own it. Say it with conviction."}
+  ],
+  strength:[
+    {text:"What does real strength look like — not in the gym, but in life?",hint:"Think of a real man you've seen demonstrate it."},
+    {text:"Talk about a moment when you had to control your emotions. What did that take?",hint:"Be honest about how hard it was."},
+    {text:"What's the difference between strength and aggression?",hint:"Most men don't know. Teach it."},
+    {text:"Who is the strongest man you know? What makes him that way?",hint:"Describe him without naming him."},
+    {text:"Talk about a time you failed and got back up. What did that build in you?",hint:"The comeback matters more than the fall."},
+    {text:"What does it mean to carry your own weight?",hint:"Use a metaphor or a real example."}
+  ],
+  truth:[
+    {text:"What's one truth about modern men that nobody wants to say out loud?",hint:"Say the uncomfortable thing. That's the reel."},
+    {text:"How is your phone affecting your attention span?",hint:"Be honest with yourself first. Then speak."},
+    {text:"What does a man who's sleepwalking through life look like?",hint:"Paint the picture clearly. He might be watching."},
+    {text:"What would you tell a young man who thinks the world owes him something?",hint:"Speak from experience not judgment."},
+    {text:"Talk about a lie you used to believe about yourself.",hint:"The truth that replaced it is your message."}
+  ],
+  faith:[
+    {text:"What does faith mean to you as a man — in practical terms?",hint:"Not religion. Daily lived faith."},
+    {text:"Talk about a time prayer helped you through something hard.",hint:"Make it personal. Not preachy."},
+    {text:"How does your relationship with God affect your discipline?",hint:"Connect them directly. Show the link."},
+    {text:"Talk about surrendering control of something you can't change.",hint:"What did that feel like? What came after?"},
+    {text:"What does gratitude look like in practice for you?",hint:"Specific daily habits, not just feelings."}
+  ],
+  personal:[
+    {text:"What is one thing about your life right now that you're not proud of?",hint:"Vulnerability builds trust. Say it."},
+    {text:"Where were you 1 year ago? Where are you now? What changed?",hint:"Transformation is your story. Tell it."},
+    {text:"What does Kosovo mean to your identity?",hint:"Roots matter. Own them."},
+    {text:"What's the hardest thing you've ever had to walk away from?",hint:"The decision and what it cost you."},
+    {text:"What are you building right now, and why does it matter to you?",hint:"Your mission. In your words."}
+  ],
+  warmup:[
+    {text:"Describe your bedroom in complete detail without stopping.",hint:"Every object. Every corner. Keep talking."},
+    {text:"Explain how to make coffee in the most interesting way possible.",hint:"Metaphors welcome. Just don't stop."},
+    {text:"Talk about the last meal you ate. Make it sound incredible.",hint:"Engage all the senses."},
+    {text:"Describe the view from your window right now.",hint:"Make it cinematic. Paint it."},
+    {text:"Talk about a random childhood memory for the full timer.",hint:"Doesn't matter what it is. Just go."},
+    {text:"Explain discipline to a 10-year-old.",hint:"Simple words. Real examples."}
+  ]
+};
+
+let currentCat = "all";
+let timerDur = 60;
+let timerLeft = 60;
+let timerRunning = false;
+let timerInterval = null;
+
+function getPool(){
+  if(currentCat==="all") return Object.values(PROMPTS).flat();
+  return PROMPTS[currentCat]||Object.values(PROMPTS).flat();
+}
+
+function nextPrompt(){
+  const pool=getPool();
+  const p=pool[Math.floor(Math.random()*pool.length)];
+  document.getElementById("promptText").textContent=p.text;
+  document.getElementById("promptHint").textContent=p.hint;
+}
+
+function setPromptCat(cat, btn){
+  currentCat=cat;
+  document.querySelectorAll(".pcat").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  nextPrompt();
+}
+
+function setDur(sec, btn){
+  timerDur=sec; timerLeft=sec;
+  document.querySelectorAll(".tdur").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  updateTimerDisplay();
+}
+
+function updateTimerDisplay(){
+  const m=Math.floor(timerLeft/60), s=timerLeft%60;
+  document.getElementById("timerDisplay").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+function toggleTimer(){
+  if(timerRunning){
+    clearInterval(timerInterval);
+    timerRunning=false;
+    timerLeft=timerDur;
+    const btn=document.getElementById("timerBtn");
+    btn.textContent="GO"; btn.classList.remove("running");
+    document.getElementById("timerDisplay").style.color="var(--gold)";
+    updateTimerDisplay();
+  } else {
+    if(document.getElementById("promptText").textContent==="Tap to get your prompt") nextPrompt();
+    timerRunning=true;
+    const btn=document.getElementById("timerBtn");
+    btn.textContent="RESET"; btn.classList.add("running");
+    document.getElementById("timerDisplay").style.color="var(--bright-red)";
+    timerInterval=setInterval(()=>{
+      timerLeft--;
+      updateTimerDisplay();
+      if(timerLeft<=0){
+        clearInterval(timerInterval);
+        timerRunning=false;
+        document.getElementById("timerDisplay").textContent="DONE";
+        document.getElementById("timerDisplay").style.color="var(--forest)";
+        document.getElementById("timerBtn").textContent="GO";
+        document.getElementById("timerBtn").classList.remove("running");
+        setTimeout(()=>{timerLeft=timerDur;document.getElementById("timerDisplay").style.color="var(--gold)";updateTimerDisplay();},2500);
+      }
+    },1000);
+  }
+}
+
+nextPrompt();
+
+</script>
+</body>
+</html>
